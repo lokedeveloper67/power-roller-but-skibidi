@@ -8,7 +8,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 # Explicit copies keep the uploaded archive, node_modules and .next out of the build.
-COPY tsconfig.json next.config.ts postcss.config.mjs tailwind.config.ts components.json proxy.ts next-env.d.ts ./
+COPY tsconfig.json next.config.ts postcss.config.mjs tailwind.config.ts components.json proxy.ts ./
 COPY src ./src
 COPY public ./public
 RUN bun run build

@@ -578,20 +578,51 @@ export function playGodlikeSettle(): void {
  * Shared cutscene timeline in seconds. The canvas component and the soundtrack
  * both read these numbers, so picture and score stay locked together.
  */
-export const NEW_TIER_TIMELINE = {
+export interface NewTierTimeline {
+  omen: number;
+  gather: number;
+  breach: number;
+  reveal: number;
+  continue: number;
+  end: number;
+}
+
+/** Default pacing, used by Unworldly / Cosmic / How. */
+export const NEW_TIER_TIMELINE: NewTierTimeline = {
   omen: 0,
   gather: 2.8,
   breach: 7.2,
   reveal: 10.6,
   continue: 16.2,
   end: 23,
-} as const;
+};
+
+/**
+ * Cataclysmic runs longer because the shot keeps pulling back:
+ * city under nuclear strike, then the country, then orbit, then the planet.
+ */
+export const CATACLYSMIC_TIMELINE: NewTierTimeline = {
+  omen: 0,
+  gather: 6.4,
+  breach: 12.2,
+  reveal: 20.2,
+  continue: 26,
+  end: 31.5,
+};
+
+const TIMELINES: Partial<Record<Rarity, NewTierTimeline>> = {
+  cataclysmic: CATACLYSMIC_TIMELINE,
+};
+
+/** Pacing for a rarity, falling back to the shared default. */
+export const timelineFor = (rarity: Rarity): NewTierTimeline =>
+  TIMELINES[rarity] ?? NEW_TIER_TIMELINE;
 
 /** Plays a full cinematic score for the four ultra-rare tiers. Returns a fade-out (skip). */
 export function playNewTier(rarity: Rarity): () => void {
   const c = audio();
   if (!c) return () => {};
-  const T = NEW_TIER_TIMELINE;
+  const T = timelineFor(rarity);
   const t = c.currentTime + 0.02;
 
   const master = c.createGain();
@@ -635,33 +666,45 @@ export function playNewTier(rarity: Rarity): () => void {
       voice(c, bus, f, r + 0.5 + i * 0.4, 4.5, { volume: 0.035, attack: 0.1, release: 4 }),
     );
   } else if (rarity === "cataclysmic") {
-    // Sirens under a growing rumble, then the sky falls.
-    noise(c, bus, t, T.gather, { from: 42, to: 150, volume: 0.2, attack: 2.4, q: 0.9 });
-    voice(c, bus, 240, t, T.gather, { type: "sawtooth", volume: 0.06, attack: 1.2, release: 1.6, endFreq: 310, detune: -12 });
-    voice(c, bus, 240, t, T.gather, { type: "sawtooth", volume: 0.06, attack: 1.2, release: 1.6, endFreq: 310, detune: 12 });
-    voice(c, bus, 49, t, T.end, { volume: 0.18, attack: 2, release: 4 });
-    for (let i = 0; i < 14; i++) {
-      const at = T.gather + Math.pow(i / 14, 1.3) * build;
-      voice(c, bus, 2200 - i * 60, t + at, 0.9, { volume: 0.05, attack: 0.05, release: 0.8, endFreq: 180 });
+    // Sirens in a city, five warheads, a continent on fire, then the planet comes apart.
+    voice(c, bus, 32, t, T.end, { volume: 0.2, attack: 2.4, release: 5, endFreq: 24 });
+    // air-raid siren over the skyline
+    voice(c, bus, 240, t + 0.3, 5.6, { type: "sawtooth", volume: 0.05, attack: 1.4, release: 1.4, endFreq: 300, detune: -14 });
+    voice(c, bus, 240, t + 0.3, 5.6, { type: "sawtooth", volume: 0.05, attack: 1.4, release: 1.4, endFreq: 300, detune: 14 });
+    // the five city strikes
+    [2.15, 3.3, 4.2, 5.05, 5.8].forEach((hit, i) => {
+      noise(c, bus, t + hit, 1.1, { from: 4600, to: 60, volume: 0.34, attack: 0.01, q: 0.8 });
+      voice(c, bus, 92 - i * 4, t + hit, 1.5, { volume: 0.5, attack: 0.01, release: 1.2, endFreq: 26 });
+    });
+    // the camera climbs: country-wide firestorm
+    noise(c, bus, t + T.gather, T.breach - T.gather, { from: 46, to: 210, volume: 0.22, attack: 1.6, q: 0.9 });
+    voice(c, bus, 41, t + T.gather, T.breach - T.gather, { volume: 0.16, attack: 1.4, release: 2, endFreq: 33 });
+    for (let i = 0; i < 16; i++) {
+      const at = T.gather + 0.5 + Math.pow(i / 16, 1.25) * (T.breach - T.gather - 0.8);
+      noise(c, bus, t + at, 0.7, { from: 2400, to: 90, volume: 0.1 + i * 0.008, attack: 0.02, q: 0.9 });
     }
-    noise(c, bus, t + T.gather, build, { from: 80, to: 600, volume: 0.2, attack: build * 0.7, q: 1.1 });
-    // impact and shattering glass
-    noise(c, bus, t + T.breach, 1.8, { from: 4200, to: 60, volume: 0.42, attack: 0.02, q: 0.8 });
-    voice(c, bus, 80, t + T.breach, 2.6, { volume: 0.75, attack: 0.01, release: 2.2, endFreq: 18 });
-    for (let i = 0; i < 44; i++) {
-      voice(c, bus, 1400 + Math.random() * 3200, t + T.breach + Math.random() * 1.4, 0.18, {
-        type: "square",
-        volume: 0.022,
-        attack: 0.005,
-        release: 0.16,
-      });
+    // leaving the atmosphere
+    noise(c, bus, t + T.breach, 3.2, { from: 180, to: 3200, volume: 0.16, attack: 2.2, q: 1.4 });
+    voice(c, bus, 55, t + T.breach, 3.4, { type: "sawtooth", volume: 0.1, attack: 2.4, release: 1, endFreq: 440 });
+    // orbital hush
+    voice(c, bus, 1174.7, t + T.breach + 3, 2.6, { volume: 0.03, attack: 1.2, release: 2.2 });
+    // the crust cracks
+    noise(c, bus, t + T.reveal - 3, 2, { from: 9000, to: 1600, volume: 0.16, attack: 0.5, q: 2.2 });
+    voice(c, bus, 320, t + T.reveal - 3, 2, { type: "sawtooth", volume: 0.09, attack: 1.6, release: 0.6, endFreq: 90 });
+    // detonation
+    noise(c, bus, t + T.reveal - 1, 2.8, { from: 6400, to: 38, volume: 0.52, attack: 0.01, q: 0.7 });
+    voice(c, bus, 74, t + T.reveal - 1, 3.2, { volume: 0.85, attack: 0.01, release: 2.8, endFreq: 16 });
+    for (let i = 0; i < 30; i++) {
+      noise(c, bus, t + T.reveal - 1 + 0.1 + Math.random() * 2.6, 0.5, { from: 3000 + Math.random() * 4000, to: 120, volume: 0.05, attack: 0.01, q: 1.1 });
     }
-    // burning world
-    const r = t + T.reveal;
-    noise(c, bus, r, tail, { from: 180, to: 1300, volume: 0.16, attack: 1.6, q: 0.7 });
-    voice(c, bus, 120, r, 3, { volume: 0.55, attack: 0.02, release: 2.6, endFreq: 32 });
-    [65.41, 98, 130.81, 196].forEach((f, i) =>
-      voice(c, bus, f, r + i * 0.05, tail - 0.5, { type: "sawtooth", volume: 0.06, attack: 0.4, release: 5 }),
+    // reveal chord over the debris
+    const cr = t + T.reveal;
+    voice(c, bus, 150, cr, 3.6, { volume: 0.6, attack: 0.02, release: 3.2, endFreq: 24 });
+    [98, 146.83, 196, 246.94, 293.66].forEach((f, i) =>
+      voice(c, bus, f, cr + i * 0.07, tail, { type: "triangle", volume: 0.085, attack: 0.6, release: 5, detune: i % 2 ? 6 : -6 }),
+    );
+    [1174.7, 1567.98, 2349.3].forEach((f, i) =>
+      voice(c, bus, f, cr + 0.6 + i * 0.5, 4.2, { volume: 0.03, attack: 0.1, release: 3.6 }),
     );
   } else if (rarity === "cosmic") {
     // Ascension: airy pad, bells climbing an octave, atmosphere breaking open.

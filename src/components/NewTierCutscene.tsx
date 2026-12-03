@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Superpower } from "@/lib/superpower";
-import { NEW_TIER_TIMELINE as T, playNewTier } from "@/lib/sound";
+import { timelineFor, playNewTier } from "@/lib/sound";
+import { createCataclysmScene } from "./cataclysm-scene";
 
 type Tier = "unworldly" | "cataclysmic" | "cosmic" | "how";
 type Stage = "omen" | "gather" | "breach" | "reveal";
@@ -16,7 +17,7 @@ const META: Record<Tier, { title: string; eyebrow: string; subtitle: string }> =
   cataclysmic: {
     title: "CATACLYSMIC",
     eyebrow: "WORLD-ENDING EVENT",
-    subtitle: "The ground remembers how to break",
+    subtitle: "One city. Then a country. Then everything.",
   },
   cosmic: {
     title: "COSMIC",
@@ -66,6 +67,8 @@ export function NewTierCutscene({
       ? power.rarity
       : "unworldly";
   const meta = META[tier];
+  // Cataclysmic is paced on its own longer timeline (city -> country -> orbit).
+  const T = timelineFor(tier);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shakeRef = useRef<HTMLDivElement>(null);
@@ -164,6 +167,7 @@ export function NewTierCutscene({
     const meteors: Particle[] = [];
     const shards: Particle[] = [];
     const motes: Particle[] = [];
+    const cataclysm = createCataclysmScene();
     let burst = false;
 
     const start = performance.now();
@@ -363,7 +367,9 @@ export function NewTierCutscene({
         ctx.globalCompositeOperation = "source-over";
       };
 
-      if (t >= T.reveal) {
+      if (tier === "cataclysmic") {
+        shake = cataclysm.draw(ctx, w, h, t, dt, T);
+      } else if (t >= T.reveal) {
         // ---------- reveal ----------
         if (tier === "unworldly") {
           revealScene(272, 200, () => {
@@ -392,34 +398,6 @@ export function NewTierCutscene({
               ctx.lineWidth = size * 0.035;
               ctx.stroke();
             }
-          });
-        } else if (tier === "cataclysmic") {
-          revealScene(14, 40, () => {
-            const base = h * 0.78;
-            ctx.beginPath();
-            ctx.moveTo(0, h);
-            for (const [x, y] of groundPts) ctx.lineTo(x, y + (base - base));
-            ctx.lineTo(w, h);
-            ctx.closePath();
-            const gg = ctx.createLinearGradient(0, base - 40, 0, h);
-            gg.addColorStop(0, "hsla(22, 100%, 55%, 0.35)");
-            gg.addColorStop(1, "hsla(10, 90%, 6%, 1)");
-            ctx.fillStyle = gg;
-            ctx.fill();
-            for (let i = 0; i < 10; i++) {
-              const bx = (i / 9) * w;
-              ctx.beginPath();
-              ctx.moveTo(bx, base + 6);
-              ctx.lineTo(bx + Math.sin(i * 3.1 + t) * 46, base + 70 + (i % 3) * 40);
-              ctx.strokeStyle = `hsla(${16 + i * 5}, 100%, 62%, 0.55)`;
-              ctx.lineWidth = 2 + (i % 3);
-              ctx.stroke();
-            }
-            const hg = ctx.createRadialGradient(cx, base, 0, cx, base, w * 0.75);
-            hg.addColorStop(0, "hsla(28, 100%, 62%, 0.35)");
-            hg.addColorStop(1, "hsla(0,0%,0%,0)");
-            ctx.fillStyle = hg;
-            ctx.fillRect(0, 0, w, h);
           });
         } else if (tier === "cosmic") {
           revealScene(205, 260, () => {
@@ -539,88 +517,6 @@ export function NewTierCutscene({
           ctx.fillStyle = `rgba(255,255,255,${f * f})`;
           ctx.fillRect(0, 0, w, h);
           shake = 26 * f;
-        }
-      } else if (tier === "cataclysmic") {
-        // ---------- world ending ----------
-        const base = h * 0.76;
-        ctx.globalCompositeOperation = "source-over";
-        const sky = ctx.createLinearGradient(0, 0, 0, h);
-        sky.addColorStop(0, `hsl(${6 + gatherP * 8}, 72%, ${3 + gatherP * 5}%)`);
-        sky.addColorStop(0.62, `hsl(${16 + breachP * 10}, 88%, ${5 + breachP * 12}%)`);
-        sky.addColorStop(1, "hsl(0, 92%, 3%)");
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, w, h);
-
-        const hg = ctx.createRadialGradient(cx, base, 0, cx, base, w * 0.8);
-        hg.addColorStop(0, `hsla(${22 + breachP * 16}, 100%, 60%, ${0.1 + breachP * 0.45})`);
-        hg.addColorStop(1, "hsla(0,0%,0%,0)");
-        ctx.fillStyle = hg;
-        ctx.fillRect(0, 0, w, h);
-
-        // ground
-        ctx.beginPath();
-        ctx.moveTo(0, h);
-        for (const [x, y] of groundPts) ctx.lineTo(x, y);
-        ctx.lineTo(w, h);
-        ctx.closePath();
-        ctx.fillStyle = `hsl(${8 + breachP * 8}, 62%, ${4 + breachP * 5}%)`;
-        ctx.fill();
-
-        ctx.globalCompositeOperation = "lighter";
-        for (let i = 0; i < 11; i++) {
-          const bx = (i / 10) * w;
-          const len = (60 + 120 * Math.abs(Math.sin(i * 2.3))) * (0.35 + gatherP);
-          ctx.beginPath();
-          ctx.moveTo(bx, base + 4);
-          ctx.lineTo(bx + Math.sin(i * 3.1 + t * 1.5) * 42, base + len);
-          ctx.strokeStyle = `hsla(${18 + i * 4}, 100%, 62%, ${0.12 + gatherP * 0.5})`;
-          ctx.lineWidth = 1.4 + gatherP * 3;
-          ctx.stroke();
-        }
-
-        // meteors
-        const rate = 1 + gatherP * 34 + breachP * 80;
-        if (Math.random() < rate * dt) {
-          meteors.push({
-            x: Math.random() * w * 1.3 - w * 0.15,
-            y: -50,
-            vx: (cx - Math.random() * w) * 0.14,
-            vy: 260 + Math.random() * 560,
-            life: 3,
-            max: 3,
-            hue: 18 + Math.random() * 26,
-            size: 1.2 + Math.random() * 2.6,
-          });
-        }
-        for (let i = meteors.length - 1; i >= 0; i--) {
-          const m = meteors[i];
-          if (!m) continue;
-          m.life -= dt;
-          m.x += m.vx * dt;
-          m.y += m.vy * dt;
-          if (m.life <= 0 || m.y > h) {
-            meteors.splice(i, 1);
-            continue;
-          }
-          const len = m.vy * 0.09;
-          const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 0.08, m.y - len);
-          g.addColorStop(0, `hsla(${m.hue + 20}, 100%, 78%, 0.95)`);
-          g.addColorStop(1, `hsla(${m.hue}, 100%, 55%, 0)`);
-          ctx.strokeStyle = g;
-          ctx.lineWidth = m.size;
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(m.x - m.vx * 0.08, m.y - len);
-          ctx.stroke();
-        }
-
-        shake = gatherP * 5 + breachP * 12;
-        if (revealP > 0.7) {
-          const f = (revealP - 0.7) / 0.3;
-          ctx.globalCompositeOperation = "lighter";
-          ctx.fillStyle = `rgba(255,220,180,${f * f})`;
-          ctx.fillRect(0, 0, w, h);
-          shake = 30 * f;
         }
       } else if (tier === "cosmic") {
         // ---------- ascension ----------

@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
-import { getSupabase } from "@/integrations/supabase/client";
+import { getSupabase, isSupabaseConfigured } from "@/integrations/supabase/client";
 
 export interface Profile {
   username: string;
@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   const loadProfile = useCallback(async (u: User | null) => {
-    if (!u) {
+    if (!u || !isSupabaseConfigured()) {
       setProfile(null);
       return;
     }
@@ -40,6 +40,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Without credentials the app still runs: players are simply treated as signed out.
+    if (!isSupabaseConfigured()) {
+      setReady(true);
+      return;
+    }
     const supabase = getSupabase();
     let active = true;
     void supabase.auth.getSession().then(async ({ data }) => {
@@ -67,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    if (!isSupabaseConfigured()) return;
     await getSupabase().auth.signOut();
   }, []);
 
@@ -83,6 +89,7 @@ export function useAuth(): AuthState {
 
 /** Counts one roll for the signed-in player. Returns the new total, or null if it couldn't be saved. */
 export async function recordRoll(): Promise<number | null> {
+  if (!isSupabaseConfigured()) return null;
   const { data, error } = await getSupabase().rpc("record_roll");
   if (error) {
     console.error("record_roll failed", error);

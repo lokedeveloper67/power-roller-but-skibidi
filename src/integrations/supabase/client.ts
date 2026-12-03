@@ -27,6 +27,11 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
   };
 }
 
+/** True when both public Supabase env vars are present, so callers can degrade gracefully. */
+export function isSupabaseConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+}
+
 export function getSupabase(): SupabaseClient<Database> {
   if (client) return client;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

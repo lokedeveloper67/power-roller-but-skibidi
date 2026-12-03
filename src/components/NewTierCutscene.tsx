@@ -57,10 +57,13 @@ export function NewTierCutscene({
   power,
   odds,
   onDone,
+  startAt = 0,
 }: {
   power: Superpower;
   odds: string;
   onDone: () => void;
+  /** Jump into the timeline this many seconds in (preview/debug only). */
+  startAt?: number;
 }) {
   const tier: Tier =
     power.rarity === "cataclysmic" || power.rarity === "cosmic" || power.rarity === "how"
@@ -93,11 +96,12 @@ export function NewTierCutscene({
     const timers: number[] = [];
     const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
 
-    at(T.gather * 1000, () => setStage("gather"));
-    at(T.breach * 1000, () => setStage("breach"));
-    at(T.reveal * 1000, () => setStage("reveal"));
-    at(T.continue * 1000, () => setCanContinue(true));
-    at(T.end * 1000, () => finish());
+    const from = (seconds: number) => Math.max(0, (seconds - startAt) * 1000);
+    at(from(T.gather), () => setStage("gather"));
+    at(from(T.breach), () => setStage("breach"));
+    at(from(T.reveal), () => setStage("reveal"));
+    at(from(T.continue), () => setCanContinue(true));
+    at(from(T.end), () => finish());
 
     const scrambleId = window.setInterval(() => {
       setScramble(
@@ -107,14 +111,14 @@ export function NewTierCutscene({
         ).join(""),
       );
     }, 70);
-    at(T.reveal * 1000, () => window.clearInterval(scrambleId));
+    at(from(T.reveal), () => window.clearInterval(scrambleId));
 
     return () => {
       timers.forEach((id) => window.clearTimeout(id));
       window.clearInterval(scrambleId);
       stopSound.current();
     };
-  }, [power.rarity, meta.title, finish]);
+  }, [power.rarity, meta.title, finish, startAt]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -170,7 +174,7 @@ export function NewTierCutscene({
     const cataclysm = createCataclysmScene();
     let burst = false;
 
-    const start = performance.now();
+    const start = performance.now() - startAt * 1000;
     let last = start;
     let raf = 0;
 
@@ -671,7 +675,7 @@ export function NewTierCutscene({
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, [tier]);
+  }, [tier, startAt]);
 
   return (
     <section

@@ -3,7 +3,7 @@
 # ---- build ----
 FROM node:26-alpine AS builder
 WORKDIR /app
-RUN apk upgrade --no-cache && npm i -g bun@1
+RUN apk upgrade --no-cache && npm i -g bun@1.3.13
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile

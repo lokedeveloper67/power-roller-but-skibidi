@@ -571,3 +571,158 @@ export function playGodlikeSettle(): void {
   );
   tone(c, 65.41, t, 2.4, { volume: 0.22 });
 }
+
+/* ---------- Unworldly / Cataclysmic / Cosmic / How cutscenes ---------- */
+
+/**
+ * Shared cutscene timeline in seconds. The canvas component and the soundtrack
+ * both read these numbers, so picture and score stay locked together.
+ */
+export const NEW_TIER_TIMELINE = {
+  omen: 0,
+  gather: 2.8,
+  breach: 7.2,
+  reveal: 10.6,
+  continue: 16.2,
+  end: 23,
+} as const;
+
+/** Plays a full cinematic score for the four ultra-rare tiers. Returns a fade-out (skip). */
+export function playNewTier(rarity: Rarity): () => void {
+  const c = audio();
+  if (!c) return () => {};
+  const T = NEW_TIER_TIMELINE;
+  const t = c.currentTime + 0.02;
+
+  const master = c.createGain();
+  master.gain.value = 0.9;
+  master.connect(c.destination);
+  const reverb = hall(c, 5.2);
+  const wet = c.createGain();
+  wet.gain.value = 0.55;
+  wet.connect(reverb).connect(master);
+  const bus = c.createGain();
+  bus.connect(master);
+  bus.connect(wet);
+
+  const build = T.breach - T.gather;
+  const tail = T.end - T.reveal - 1;
+
+  if (rarity === "unworldly") {
+    // A sub drone sags under everything while the singularity drags the world in.
+    voice(c, bus, 27.5, t, T.end, { volume: 0.26, attack: 2, release: 4, endFreq: 21 });
+    voice(c, bus, 55, t, T.gather + 1.2, { volume: 0.16, attack: 2.5, release: 2, endFreq: 41 });
+    [1318.5, 1760, 2093].forEach((f, i) =>
+      voice(c, bus, f, t + 0.6 + i * 1.15, 2.6, { volume: 0.045, attack: 0.05, release: 2.4 }),
+    );
+    // the pull: rising saw, widening noise, quickening pulse
+    voice(c, bus, 60, t + T.gather, build, { type: "sawtooth", volume: 0.14, attack: build * 0.85, release: 0.4, endFreq: 470 });
+    noise(c, bus, t + T.gather, build, { from: 110, to: 2800, volume: 0.15, attack: build * 0.8, q: 1.6 });
+    for (let i = 0; i < 9; i++) {
+      const at = T.gather + Math.pow(i / 9, 1.7) * build;
+      voice(c, bus, 44, t + at, 0.4, { volume: 0.2, attack: 0.01, release: 0.35, endFreq: 30 });
+    }
+    // the horizon swallows everything
+    noise(c, bus, t + T.breach, 1.5, { from: 7200, to: 70, volume: 0.3, attack: 0.35, q: 1.2 });
+    voice(c, bus, 900, t + T.breach, 1.4, { type: "sawtooth", volume: 0.16, attack: 0.3, release: 0.9, endFreq: 26 });
+    // reveal
+    const r = t + T.reveal;
+    voice(c, bus, 150, r, 3.4, { volume: 0.6, attack: 0.02, release: 3, endFreq: 22 });
+    [130.81, 196, 261.63, 329.63, 392].forEach((f, i) =>
+      voice(c, bus, f, r + i * 0.06, tail, { type: "triangle", volume: 0.085, attack: 0.5, release: 5, detune: i % 2 ? 7 : -7 }),
+    );
+    [1046.5, 1568, 2093, 2637].forEach((f, i) =>
+      voice(c, bus, f, r + 0.5 + i * 0.4, 4.5, { volume: 0.035, attack: 0.1, release: 4 }),
+    );
+  } else if (rarity === "cataclysmic") {
+    // Sirens under a growing rumble, then the sky falls.
+    noise(c, bus, t, T.gather, { from: 42, to: 150, volume: 0.2, attack: 2.4, q: 0.9 });
+    voice(c, bus, 240, t, T.gather, { type: "sawtooth", volume: 0.06, attack: 1.2, release: 1.6, endFreq: 310, detune: -12 });
+    voice(c, bus, 240, t, T.gather, { type: "sawtooth", volume: 0.06, attack: 1.2, release: 1.6, endFreq: 310, detune: 12 });
+    voice(c, bus, 49, t, T.end, { volume: 0.18, attack: 2, release: 4 });
+    for (let i = 0; i < 14; i++) {
+      const at = T.gather + Math.pow(i / 14, 1.3) * build;
+      voice(c, bus, 2200 - i * 60, t + at, 0.9, { volume: 0.05, attack: 0.05, release: 0.8, endFreq: 180 });
+    }
+    noise(c, bus, t + T.gather, build, { from: 80, to: 600, volume: 0.2, attack: build * 0.7, q: 1.1 });
+    // impact and shattering glass
+    noise(c, bus, t + T.breach, 1.8, { from: 4200, to: 60, volume: 0.42, attack: 0.02, q: 0.8 });
+    voice(c, bus, 80, t + T.breach, 2.6, { volume: 0.75, attack: 0.01, release: 2.2, endFreq: 18 });
+    for (let i = 0; i < 44; i++) {
+      voice(c, bus, 1400 + Math.random() * 3200, t + T.breach + Math.random() * 1.4, 0.18, {
+        type: "square",
+        volume: 0.022,
+        attack: 0.005,
+        release: 0.16,
+      });
+    }
+    // burning world
+    const r = t + T.reveal;
+    noise(c, bus, r, tail, { from: 180, to: 1300, volume: 0.16, attack: 1.6, q: 0.7 });
+    voice(c, bus, 120, r, 3, { volume: 0.55, attack: 0.02, release: 2.6, endFreq: 32 });
+    [65.41, 98, 130.81, 196].forEach((f, i) =>
+      voice(c, bus, f, r + i * 0.05, tail - 0.5, { type: "sawtooth", volume: 0.06, attack: 0.4, release: 5 }),
+    );
+  } else if (rarity === "cosmic") {
+    // Ascension: airy pad, bells climbing an octave, atmosphere breaking open.
+    [261.63, 329.63, 392].forEach((f, i) =>
+      voice(c, bus, f, t, T.gather + 1.5, { type: "triangle", volume: 0.055, attack: 2.2, release: 2, detune: i * 4 }),
+    );
+    voice(c, bus, 65.41, t, T.end, { volume: 0.14, attack: 2.5, release: 4 });
+    noise(c, bus, t + T.gather, build, { from: 220, to: 3200, volume: 0.14, attack: build * 0.85, q: 1.3 });
+    const climb = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5, 1567.98, 1760, 2093, 2349.32];
+    climb.forEach((f, i) =>
+      voice(c, bus, f, t + T.gather + (i / climb.length) * build, 1.5, { volume: 0.05, attack: 0.02, release: 1.3 }),
+    );
+    noise(c, bus, t + T.breach, 1.3, { from: 9000, to: 220, volume: 0.3, attack: 0.25, q: 1.5 });
+    [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) =>
+      voice(c, bus, f, t + T.breach + 0.2 + i * 0.05, 2.4, { volume: 0.05, attack: 0.02, release: 2.2 }),
+    );
+    // wide major chord
+    const r = t + T.reveal;
+    voice(c, bus, 110, r, 3, { volume: 0.5, attack: 0.02, release: 2.6, endFreq: 40 });
+    [130.81, 196, 261.63, 329.63, 392, 523.25, 659.25].forEach((f, i) =>
+      voice(c, bus, f, r + i * 0.04, tail, { volume: 0.07, attack: 0.9, release: 5, detune: i % 2 ? 5 : -5 }),
+    );
+    [1567.98, 1975.53, 2349.32, 3135.96].forEach((f, i) =>
+      voice(c, bus, f, r + 0.8 + i * 0.35, 4.4, { volume: 0.028, attack: 0.4, release: 4 }),
+    );
+  } else {
+    // HOW: digital stutter that cuts out entirely, then something wrong answers.
+    voice(c, bus, 55, t, T.gather, { volume: 0.12, attack: 1.5, release: 1.5 });
+    for (let i = 0; i < 8; i++) {
+      voice(c, bus, 1800 + Math.random() * 1600, t + i * 0.33 + Math.random() * 0.1, 0.05, {
+        type: "square",
+        volume: 0.03,
+        attack: 0.003,
+        release: 0.04,
+      });
+    }
+    for (let i = 0; i < 26; i++) {
+      const at = T.gather + (i / 26) * build;
+      const f = [220, 233.08, 311.13, 466.16][i % 4] ?? 220;
+      voice(c, bus, f, t + at, 0.09, { type: "square", volume: 0.035 + i * 0.0015, attack: 0.003, release: 0.06 });
+    }
+    voice(c, bus, 110, t + T.gather, build, { type: "sawtooth", volume: 0.1, attack: build * 0.9, release: 0.2, endFreq: 233 });
+    noise(c, bus, t + T.gather, build, { from: 400, to: 5200, volume: 0.12, attack: build * 0.9, q: 2.4 });
+    // the record stops
+    noise(c, bus, t + T.breach + 0.25, 0.9, { from: 8200, to: 380, volume: 0.34, attack: 0.01, q: 0.9 });
+    voice(c, bus, 2400, t + T.breach + 0.25, 1.1, { type: "sawtooth", volume: 0.14, attack: 0.02, release: 0.9, endFreq: 150 });
+    const r = t + T.reveal;
+    voice(c, bus, 90, r, 3, { volume: 0.5, attack: 0.02, release: 2.6, endFreq: 28 });
+    [110, 164.81, 220, 277.18].forEach((f, i) =>
+      voice(c, bus, f, r + i * 0.05, tail, { volume: 0.08, attack: 0.8, release: 5, detune: i % 2 ? 19 : -19 }),
+    );
+    for (let i = 0; i < 12; i++) {
+      voice(c, bus, 2600 + Math.random() * 2400, r + Math.random() * 4, 0.4, { type: "triangle", volume: 0.02, attack: 0.01, release: 0.35 });
+    }
+  }
+
+  return () => {
+    const now = c.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(master.gain.value, now);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+    window.setTimeout(() => master.disconnect(), 1000);
+  };
+}

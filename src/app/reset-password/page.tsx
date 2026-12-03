@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { getSupabase } from "@/integrations/supabase/client";
+import { getSupabase, isSupabaseConfigured } from "@/integrations/supabase/client";
 
 export default function ResetPassword() {
   const router = useRouter();
@@ -15,6 +15,7 @@ export default function ResetPassword() {
     e.preventDefault();
     setError(null);
     if (password.length < 6) return setError("Password needs at least 6 characters.");
+    if (!isSupabaseConfigured()) return setError("Accounts aren't set up on this deployment yet.");
     setBusy(true);
     const { error: err } = await getSupabase().auth.updateUser({ password });
     setBusy(false);

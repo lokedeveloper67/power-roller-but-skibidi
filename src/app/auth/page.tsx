@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { getSupabase } from "@/integrations/supabase/client";
+import { getSupabase, isSupabaseConfigured } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { validateUsername } from "@/lib/username";
 
@@ -35,6 +35,9 @@ export default function AuthPage() {
     if (mode !== "forgot" && password.length < 6) return setError("Password needs at least 6 characters.");
     setBusy(true);
     try {
+      if (!isSupabaseConfigured()) {
+        return setError("Accounts aren't set up on this deployment yet.");
+      }
       const supabase = getSupabase();
       if (mode === "signin") {
         const { error: err } = await supabase.auth.signInWithPassword({ email: cleanEmail, password });

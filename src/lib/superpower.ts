@@ -359,50 +359,52 @@ const POOLS: Record<Rarity, Pool> = {
 };
 
 /**
- * How strongly each tier reacts to the luck multiplier.
+ * How far a tier's weight can be multiplied, no matter how much luck is stacked.
  *
- * A flat multiplier (every Rare+ tier × the same number) makes huge luck
- * values pointless: the odds between Rare and Godlike never change, so
- * 100,000× still rolled Rare almost every time. Each tier therefore gets a
- * bigger exponent, which pushes the distribution towards the top tiers as
- * luck grows.
+ * Luck used to raise each tier to a huge exponent, so maxed-out gear rolled
+ * 1-in-a-billion auras constantly — and the table was not even monotonic (more
+ * luck could make the rarest tiers *more* common, then rarer again). Each tier
+ * now climbs towards its own ceiling instead. The ceiling is higher the rarer
+ * the tier, so luck still pushes you up the ladder, but the top of the ladder
+ * stays rare forever.
+ *
+ * At full saturation the rarest tiers sit near 1 in 220 million, so no gear
+ * combination can farm them.
  */
-export const RARITY_LUCK_EXPONENT: Record<Rarity, number> = {
-  broken: 0,
-  common: 0,
-  uncommon: 0.2,
-  rare: 0.45,
-  epic: 0.7,
-  legendary: 0.9,
-  mythic: 1.1,
-  secret: 1.45,
-  transcendent: 1.8,
-  beyond: 2.15,
-  godlike: 2.6,
-  unworldly: 2.85,
-  cataclysmic: 3.05,
-  cosmic: 3.25,
-  how: 3.5,
-  holy: 3.75,
-  divine: 4,
-  eternal: 4.2,
-  infinity: 4.4,
-  oblivion: 4.6,
-  singularity: 4.8,
+export const RARITY_LUCK_CEILING: Record<Rarity, number> = {
+  broken: 1,
+  common: 1,
+  uncommon: 2.5,
+  rare: 5,
+  epic: 6,
+  legendary: 6.5,
+  mythic: 7,
+  secret: 7.2,
+  transcendent: 7.4,
+  beyond: 7.6,
+  godlike: 7.8,
+  unworldly: 8,
+  cataclysmic: 8.2,
+  cosmic: 8.4,
+  how: 9,
+  holy: 9.5,
+  divine: 10,
+  eternal: 10.5,
+  infinity: 11.5,
+  oblivion: 12.5,
+  singularity: 13.5,
 };
 
-/**
- * Upper bound (share of all rolls) for a single tier. Without a cap a huge
- * multiplier would put ~100% of every roll on Godlike, which makes the
- * difference between 20,000× and 100,000× invisible.
- *
- * The cap itself grows with the luck multiplier, so every step up the admin
- * ladder is visibly stronger than the previous one.
- */
-export function godlikeShareCap(luckMultiplier = 1): number {
+/** How much of the ceiling a luck multiplier has reached: 0 at 1×, ~1 at high luck. */
+export function luckProgress(luckMultiplier = 1): number {
   const mult = Math.max(1, luckMultiplier);
-  const progress = Math.min(1, Math.max(0, (Math.log10(mult) - 1) / 4));
-  return 0.5 + 0.45 * progress;
+  return 1 - Math.exp(-(mult - 1) / 20);
+}
+
+/** Weight multiplier for one tier at a given luck value. 1× luck is exactly 1. */
+export function luckGain(rarity: Rarity, luckMultiplier = 1): number {
+  const ceiling = RARITY_LUCK_CEILING[rarity] ?? 1;
+  return 1 + (ceiling - 1) * luckProgress(luckMultiplier);
 }
 
 const pick = <T,>(arr: T[], rand: () => number): T => arr[Math.floor(rand() * arr.length)] as T;
@@ -410,44 +412,27 @@ const pick = <T,>(arr: T[], rand: () => number): T => arr[Math.floor(rand() * ar
 /**
  * Normalized drop percentages (summing to 100) after applying a luck multiplier.
  *
- * The raw distribution comes from the tier weights plus the per-tier luck
- * exponents. Godlike is then capped (the cap itself grows with luck) and the
- * share it gives up is pushed back into the remaining tiers, so every step up
- * the admin ladder produces a clearly different distribution.
+ * Every tier gains a slice of its own ceiling as luck grows, and the ceilings
+ * are ordered so rarer tiers gain faster. The table therefore slides upward
+ * with luck but stops at a fixed, still-rare top end instead of handing out
+ * 1-in-a-billion auras to anyone with good gear.
  */
 export function getEffectiveWeights(luckMultiplier = 1): Record<Rarity, number> {
-  const mult = Math.max(1, luckMultiplier);
   const rarities = Object.keys(RARITY_WEIGHTS) as Rarity[];
+  if (Math.max(1, luckMultiplier) <= 1) return { ...RARITY_WEIGHTS };
 
-  const raw = {} as Record<Rarity, number>;
+  const weights = {} as Record<Rarity, number>;
+  let total = 0;
   for (const rarity of rarities) {
-    raw[rarity] = RARITY_WEIGHTS[rarity] * Math.pow(mult, RARITY_LUCK_EXPONENT[rarity]);
+    const weight = RARITY_WEIGHTS[rarity] * luckGain(rarity, luckMultiplier);
+    weights[rarity] = weight;
+    total += weight;
   }
-  const rawTotal = rarities.reduce((sum, r) => sum + raw[r], 0);
-  if (rawTotal <= 0) return { ...RARITY_WEIGHTS };
+  if (total <= 0) return { ...RARITY_WEIGHTS };
 
-  const shares = {} as Record<Rarity, number>;
-  for (const rarity of rarities) {
-    shares[rarity] = raw[rarity] / rawTotal;
-  }
-
-  const cap = godlikeShareCap(mult);
-  if (shares.godlike > cap) {
-    const excess = shares.godlike - cap;
-    shares.godlike = cap;
-    const others = rarities.filter((r) => r !== "godlike");
-    const otherTotal = others.reduce((sum, r) => sum + raw[r], 0);
-    if (otherTotal > 0) {
-      for (const rarity of others) {
-        shares[rarity] += (raw[rarity] / otherTotal) * excess;
-      }
-    }
-  }
-
-  const sum = rarities.reduce((a, r) => a + shares[r], 0);
   const out = {} as Record<Rarity, number>;
   for (const rarity of rarities) {
-    out[rarity] = sum > 0 ? (shares[rarity] / sum) * 100 : 0;
+    out[rarity] = (weights[rarity] / total) * 100;
   }
   return out;
 }

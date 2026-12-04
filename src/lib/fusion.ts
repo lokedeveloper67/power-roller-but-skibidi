@@ -18,8 +18,14 @@ import { getEffectiveWeights, type Rarity, type Superpower } from "./superpower"
 /** How many powers a single fusion burns. */
 export const FUSION_REQUIRED = 4;
 
-/** Four "How" powers behave like 21x luck on the result table. */
-const MAX_FUEL_MULTIPLIER = 21;
+/**
+ * Four top-tier powers are worth 100x luck on the result table.
+ *
+ * Luck now climbs towards a per-tier ceiling, so 100x is enough for four
+ * "How" powers to reach the best table the game allows — slightly better than
+ * maxed gear (40x) — without letting any single fusion hand out the top tiers.
+ */
+const MAX_FUEL_MULTIPLIER = 100;
 
 const RANK = Object.fromEntries(RARITY_ORDER.map((rarity, index) => [rarity, index])) as Record<Rarity, number>;
 const MAX_RANK = RARITY_ORDER.length - 1;

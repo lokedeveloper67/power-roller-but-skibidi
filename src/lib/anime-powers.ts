@@ -9,6 +9,7 @@ type Entry = [name: string, description: string];
 export type PowerList = Partial<Record<Rarity, Entry[]>>;
 
 export const JJK_POWERS: PowerList = {
+  broken: [["Failed Cursed Womb (Death Painting)","A lump of cursed energy that mostly just smells."],["Fly Head Swarm","Summon a dozen fly heads. They bite a little."]],
   common: [
     ["Miracles (Haruta Shigemo)", "Small bits of luck build up and save you from fatal wounds."],
     ["Straw Doll Technique (Nobara)", "Nail cursed energy into straw dolls to strike foes from afar."],
@@ -39,6 +40,8 @@ export const JJK_POWERS: PowerList = {
     ["Evil Eye (Ranta)", "Freeze anyone you lock eyes with."],
     ["Kuchisake-onna (Geto)", "A curse that forces anyone to answer its question."],
   ],
+  uncommon: [["Simple Domain (Miwa)","A small circle where attacks slow down a bit."],["Cursed Speech: Blunt (Inumaki)","One word, delivered with no force behind it."]],
+  epic: [["Black Flash (Yuji)","A hit lands 0.000001 seconds off and the world flinches."],["Ten Shadows: Divine Dogs","Two shadow wolves that hunt anything you point at."]],
   rare: [
     ["Ten Shadows Technique (Megumi)", "Summon shikigami from your shadow to fight for you."],
     ["Ratio Technique (Nanami)", "Strike the 7:3 point of anything to force a critical hit."],
@@ -147,6 +150,7 @@ export const JJK_POWERS: PowerList = {
 };
 
 export const MHA_POWERS: PowerList = {
+  broken: [["Extra Toe Joint (Deku)","You are quirkless, but your toe is extremely flexible."],["Small Object Pull (Magne)","You pull a small object toward you. Slowly."]],
   common: [
     ["Tape (Sero)", "Shoot sticky tape from your elbows."],
     ["Frog (Tsuyu)", "Leap far, stick to walls and use a long tongue."],
@@ -189,6 +193,8 @@ export const MHA_POWERS: PowerList = {
     ["Centipede (Centipeder)", "Climb and crawl anywhere with centipede legs."],
     ["Incite (Trumpet)", "Your voice fires up crowds to follow you."],
   ],
+  uncommon: [["Pop Off (Mineta)","Sticky balls that hold a person for a minute."],["Earphone Jack (Jiro)","Plug in and hear through walls."]],
+  epic: [["Explosion: Howitzer (Bakugo)","A focused blast that levels a doorway."],["Half-Cold (Todoroki)","Ice climbs a building and stops there."]],
   rare: [
     ["Hardening (Kirishima)", "Turn your skin rock-hard to block anything."],
     ["Zero Gravity (Uraraka)", "Make anything you touch float."],
@@ -308,6 +314,7 @@ export const MHA_POWERS: PowerList = {
 };
 
 export const ONE_PIECE_POWERS: PowerList = {
+  broken: [["Sea King Bait","Fishmen find you mildly interesting."],["Basic Rokushiki Stance","You can jump slightly higher than normal."]],
   common: [
     ["Bomu Bomu no Mi (Mr. 5)", "Make any part of your body explode, even your boogers."],
     ["Sube Sube no Mi (Alvida)", "Your skin is so smooth every attack slides right off."],
@@ -338,6 +345,8 @@ export const ONE_PIECE_POWERS: PowerList = {
     ["Ato Ato no Mi (Jora)", "Turn people and places into living modern art."],
     ["Bari Bari no Mi (Bartolomeo)", "Make unbreakable barriers with your fingers."],
   ],
+  uncommon: [["Gum-Gum Pistol (Luffy)","A stretched punch that hits like a normal punch."],["Swordsman's Guard (Zoro)","You can block most things once."]],
+  epic: [["Gear Second (Luffy)","Your blood boils and you move twice as fast."],["Three-Sword Style: Oni Giri (Zoro)","A three-way slash that cuts a ship in half."]],
   rare: [
     ["Bara Bara no Mi (Buggy)", "Split your body into pieces. Swords can't cut you."],
     ["Hana Hana no Mi (Robin)", "Sprout copies of your arms and legs on any surface."],
@@ -436,6 +445,7 @@ export const ONE_PIECE_POWERS: PowerList = {
 };
 
 export const AOT_POWERS: PowerList = {
+  broken: [["Cadet Training (everyone)","You can run a few miles without dying."],["ODM Gear: Basic (everyone)","You can move between buildings without falling."]],
   common: [
     ["Blade Handling (Mikasa)", "Use any blade like a master swordsman, even improvised ones."],
     ["Odmeter (everyone)", "Your body can smell the presence of Titans within a kilometer."],
@@ -452,6 +462,8 @@ export const AOT_POWERS: PowerList = {
     ["Squad Sense (everyone)", "You always know where your squadmates are, even in fog."],
     ["Gas Mask Trick (Moblit)", "Your gas mask can be repaired in seconds."],
   ],
+  uncommon: [["Thunder Spear (everyone)","One spear, one big boom."],["Anti-Personnel Blades","A blade that cuts people as easily as titans."]],
+  epic: [["Armored Titan: Hardening (Reiner)","Your skin turns to plate armour."],["Spine Cut (Levi)","A single cut at the nape that never misses."]],
   rare: [
     ["Overtime (Armin)", "Push past your limits when it matters most, no matter the damage."],
     ["Hard Work ethic (Eren)", "Train past every limit and keep growing."],
@@ -536,6 +548,7 @@ export const AOT_POWERS: PowerList = {
 };
 
 export const DEMON_SLAYER_POWERS: PowerList = {
+  broken: [["Final Selection Blade (everyone)","A nichirin blade that glows a little."],["Basic Breathing (everyone)","You breathe properly and stop panicking."]],
   common: [
     ["Water Breathing (Tanjiro)", "Breathe water to cut through any foe without tiring."],
     ["Total Concentration Breathing (Zenitsu)", "Focus your breathing to sharpen your sense and strength."],
@@ -553,6 +566,8 @@ export const DEMON_SLAYER_POWERS: PowerList = {
     ["Nichirin Maintenance", "Keep your blade perfect with almost no effort."],
     ["Wisteria (Shinobu)", "Wisteria poison that works on demons."],
   ],
+  uncommon: [["Water Breathing: Second Form (Tanjiro)","A curved slash that follows the target."],["Demon Blood Art: Threads (Rui)","Threads that cut skin, not bone."]],
+  epic: [["Flame Breathing: First Form (Rengoku)","A burning arc that clears a hallway."],["Thunder Breathing: First Form (Zenitsu)","One step, one strike, one corpse."]],
   rare: [
     ["Sun Breathing: First Form (Zenitsu)", "A single explosive dash that cuts through a target instantly."],
     ["Water Breathing: Second Form (Tanjiro)", "A slicing stance that leaves no opening."],
@@ -633,6 +648,7 @@ export const DEMON_SLAYER_POWERS: PowerList = {
 };
 
 export const NARUTO_POWERS: PowerList = {
+  broken: [["Substitution Jutsu (everyone)","Swap places with a log. Once."],["Transformation Jutsu (everyone)","Look like someone else, badly."]],
   common: [
     ["Clone Jutsu (Naruto)", "Make body doubles that fool anyone."],
     ["Transformation Jutsu (Naruto)", "Shrink, stretch or disguise yourself at will."],
@@ -650,6 +666,8 @@ export const NARUTO_POWERS: PowerList = {
     ["Kunai Mastery (everyone)", "Throw kunai with absurd accuracy."],
     ["Sensory Boost (everyone)", "Feel the presence of enemies before they arrive."],
   ],
+  uncommon: [["Shadow Clone: Two (Naruto)","Two clones. They both complain."],["Fireball Jutsu (Sasuke)","A ball of fire that burns a field."]],
+  epic: [["Rasengan (Naruto)","A spinning sphere that drills through stone."],["Chidori (Sasuke)","Lightning in your hand and a straight line to the target."]],
   rare: [
     ["Chakra Arms (Rock Lee)", "Chakra-infused limbs hit like pistons."],
     ["Shadow Possession (Sasuke)", "Your shadow grabs and holds enemies for you."],
@@ -732,6 +750,7 @@ export const NARUTO_POWERS: PowerList = {
 };
 
 export const DRAGONBALL_POWERS: PowerList = {
+  broken: [["Ki Blast (everyone)","A small ball of ki. It stings."],["Saiyan Tail (everyone)","You can grab things with your tail."]],
   common: [
     ["Ki Sense (everyone)", "Sense the ki of living beings around you."],
     ["Ki Blast (everyone)", "Fire a blast of pure energy from your hands."],
@@ -749,6 +768,8 @@ export const DRAGONBALL_POWERS: PowerList = {
     ["Z-Counter (Goku)", "Reflect an energy attack straight back."],
     ["Ki Lance (Yamcha)", "A piercing beam of ki."],
   ],
+  uncommon: [["Kamehameha (Goku)","A blue wave that punches a hole in a hill."],["Solar Flare (Krillin)","Everyone nearby is blind for ten seconds."]],
+  epic: [["Super Saiyan (Goku)","Your hair turns gold and your power doubles."],["Final Flash (Vegeta)","A beam that erases a mountain ridge."]],
   rare: [
     ["Afterimage (Goku)", "Move so fast that a copy of you stays behind."],
     ["Giant Ape (Goku)", "Transform into a giant ape with the power of the moon."],
@@ -834,6 +855,7 @@ export const DRAGONBALL_POWERS: PowerList = {
 };
 
 export const CHAINSAW_MAN_POWERS: PowerList = {
+  broken: [["Fox Devil: Small (Aki)","A fox head bites once, then goes home."],["Blood Hammer (Power)","A hammer made of your own blood."]],
   common: [
     ["Chainsaw Pull (Denji)", "Pull a human chain saw out of your chest and rev it."],
     ["Scythe Mode (Denji)", "Your body becomes a blade with a chainsaw."],
@@ -851,6 +873,8 @@ export const CHAINSAW_MAN_POWERS: PowerList = {
     ["Chainsaw Sharpness (Denji)", "Your blade cuts through anything, including flesh and bone."],
     ["Resist Fear (everyone)", "Keep your nerve in front of devils."],
   ],
+  uncommon: [["Chainsaw Arms (Denji)","Two chainsaws where your arms were."],["Kon (Aki)","A fox devil that takes a bite for a price."]],
+  epic: [["Curse Devil (Aki)","Three nails and a curse that kills in one hit."],["Bomb Transformation (Reze)","You become the blast instead of dying in it."]],
   rare: [
     ["Chainsaw Devil's Strength (Denji)", "Wield the chainsaw devil's power at full force."],
     ["Nail Bomb (Denji)", "A devil made from your own nails as ammunition."],
@@ -929,6 +953,7 @@ export const CHAINSAW_MAN_POWERS: PowerList = {
 };
 
 export const HUNTER_POWERS: PowerList = {
+  broken: [["Ten (everyone)","A basic aura shield. It stops a punch."],["Zetsu (everyone)","Hide your presence from anyone not looking."]],
   common: [
     ["Nen Training (Gon)", "Open your energy gates and use nen."],
     ["Jajanken (Gon)", "Shape your hands like claws and charge them with nen."],
@@ -946,6 +971,8 @@ export const HUNTER_POWERS: PowerList = {
     ["Hunting Instinct (all hunters)", "Read tracks, tracks and signs instinctively."],
     ["Body Reinforcement (everyone)", "Harden muscles with aura before impact."],
   ],
+  uncommon: [["Ren (everyone)","Your aura spikes and pushes people back."],["Bungee Gum (Hisoka)","Sticky gum that snaps back like a rubber band."]],
+  epic: [["Jajanken: Rock (Gon)","A punch that breaks a wall and the wall behind it."],["Godspeed (Killua)","You move faster than anyone can follow."]],
   rare: [
     ["Jajanken: Rock (Gon)", "An overhead claw strike that shatters stone."],
     ["Jajanken: Blade (Gon)", "A slicing claw that cuts clean through anything."],
@@ -1029,6 +1056,7 @@ export const HUNTER_POWERS: PowerList = {
 };
 
 export const BLEACH_POWERS: PowerList = {
+  broken: [["Kidō: Shō (everyone)","A push of spirit energy. It knocks someone over."],["Kidō: Sai (everyone)","Binds a weak opponent's arms for a moment."]],
   common: [
     ["Soul Reaper Academy (everyone)", "Basic kidō and sword work from the academy."],
     ["Zanpakutō Ascent (Ichigo)", "Your sword can be summoned into its sealed form."],
@@ -1046,6 +1074,8 @@ export const BLEACH_POWERS: PowerList = {
     ["Healing Hands (Unohana)", "Heal any wound with your touch."],
     ["Battle instinct (Renji)", "Know how to fight, from the streets."],
   ],
+  uncommon: [["Zanpakutō: Shikai (everyone)","Your sword wakes up and gains one trick."],["Flash Step (Yoruichi)","Move so fast you vanish for a step."]],
+  epic: [["Getsuga Tenshō (Ichigo)","A crescent of spirit energy that splits the ground."],["Bankai: Tensa Zangetsu (Ichigo)","Your speed and power multiply at once."]],
   rare: [
     ["Getsuga Tenshō (Ichigo)", "A crescent slash that fires itself at the enemy."],
     ["Hollow Mask (Ichigo)", "A bone mask that makes a hollow's power yours."],

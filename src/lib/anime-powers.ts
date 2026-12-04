@@ -193,7 +193,7 @@ export const MHA_POWERS: PowerList = {
     ["Centipede (Centipeder)", "Climb and crawl anywhere with centipede legs."],
     ["Incite (Trumpet)", "Your voice fires up crowds to follow you."],
   ],
-  uncommon: [["Pop Off (Mineta)","Sticky balls that hold a person for a minute."],["Earphone Jack (Jiro)","Plug in and hear through walls."]],
+  uncommon: [["Sticky Trap (Mineta)","Sticky balls that hold a person for a minute."],["Sound Amplifier (Jiro)","Plug in and hear through walls."]],
   epic: [["Explosion: Howitzer (Bakugo)","A focused blast that levels a doorway."],["Half-Cold (Todoroki)","Ice climbs a building and stops there."]],
   rare: [
     ["Hardening (Kirishima)", "Turn your skin rock-hard to block anything."],
@@ -306,7 +306,7 @@ export const MHA_POWERS: PowerList = {
   cosmic: [["All For One: Stolen Stars","You take quirks the way gravity takes light."],["Rewind: Total (Eri)","You send anything back to before it existed."]],
   how: [["Quirk Singularity (Deku)","Your quirk stops being a quirk and becomes a law of physics."],["The First Quirk","The glowing baby's gift, finally understood."]],
   holy: [["Ninth Torch (Deku)","Nine bearers burn in your fists at once."],["Symbol of Peace Ascended (All Might)","Your smile alone ends a war."]],
-  divine: [["United States of Smash (All Might)","One punch, and the sky changes its mind."],["Perfect Vault (All For One)","Every quirk ever stolen waits inside you, still screaming."]],
+  divine: [["Plus Ultra: Final Smash (All Might)","One punch, and the sky changes its mind."],["Perfect Vault (All For One)","Every quirk ever stolen waits inside you, still screaming."]],
   eternal: [["Endless Repair (Overhaul)","You unmake and remake your body faster than damage."],["High-End Regeneration","You heal from anything that doesn't erase you outright."]],
   infinity: [["Rewind: Infinite Loop (Eri)","Time around you has no forward direction."],["Unlimited Gates (Kurogiri)","Every point in space is a door you own."]],
   oblivion: [["Total Collapse (Shigaraki)","A city, then a country, then a coastline — all of it dust."]],
@@ -433,8 +433,8 @@ export const ONE_PIECE_POWERS: PowerList = {
   ],
 
   unworldly: [["Gear Fifth (Luffy)","The world around you turns to rubber, and so does reality."],["Awakening: Mochi (Katakuri)","Everything nearby becomes mochi and answers to you."]],
-  cataclysmic: [["Gura Gura no Mi (Whitebeard)","You crack the sea and the sky follows the crack."],["Great Eruption (Akainu)","A volcano erupts out of your fist."]],
-  cosmic: [["Hito Hito no Mi, Model: Nika (Luffy)","The sun god's drumbeat makes freedom itself a weapon."],["Yami Yami no Mi (Blackbeard)","Light, hope and devil fruit powers are all swallowed by your hand."]],
+  cataclysmic: [["Quake Punch (Whitebeard)","You crack the sea and the sky follows the crack."],["Great Eruption (Akainu)","A volcano erupts out of your fist."]],
+  cosmic: [["Hito Hito no Mi, Model: Nika (Luffy)","The sun god's drumbeat makes freedom itself a weapon."],["Black Hole Hand (Blackbeard)","Light, hope and devil fruit powers are all swallowed by your hand."]],
   how: [["The One Piece (Roger)","You found the thing everyone died looking for."],["Voice of All Things","The sea, the stones and the beasts all answer when you speak."]],
   holy: [["Conqueror's Haki: King's Will (Shanks)","Your presence knocks out an army before you raise a hand."],["Ope Ope: Immortality (Law)","The ultimate surgery, paid for with someone else's life."]],
   divine: [["Divine Coat (Luffy)","Your will becomes armour and the sky splits above you."],["Pika Pika: True Light (Kizaru)","You move at the speed of light and arrive before you left."]],
@@ -566,7 +566,7 @@ export const DEMON_SLAYER_POWERS: PowerList = {
     ["Nichirin Maintenance", "Keep your blade perfect with almost no effort."],
     ["Wisteria (Shinobu)", "Wisteria poison that works on demons."],
   ],
-  uncommon: [["Water Breathing: Second Form (Tanjiro)","A curved slash that follows the target."],["Demon Blood Art: Threads (Rui)","Threads that cut skin, not bone."]],
+  uncommon: [["Water Breathing: Curved Slash (Tanjiro)","A curved slash that follows the target."],["Demon Blood Art: Threads (Rui)","Threads that cut skin, not bone."]],
   epic: [["Flame Breathing: First Form (Rengoku)","A burning arc that clears a hallway."],["Thunder Breathing: First Form (Zenitsu)","One step, one strike, one corpse."]],
   rare: [
     ["Sun Breathing: First Form (Zenitsu)", "A single explosive dash that cuts through a target instantly."],
@@ -635,10 +635,10 @@ export const DEMON_SLAYER_POWERS: PowerList = {
     ["The Final Sunset", "You put an end to every demon, and then you ended the sun's need to rise."],
   ],
 
-  unworldly: [["Hinokami Kagura: Sun (Tanjiro)","The dance of the fire god, performed perfectly once."],["Moon Breathing: Sixteenth Form (Kokushibo)","A crescent moon that cuts in every direction."]],
+  unworldly: [["Sun Dance: Unbroken (Tanjiro)","The dance of the fire god, performed perfectly once."],["Moon Breathing: Sixteenth Form (Kokushibo)","A crescent moon that cuts in every direction."]],
   cataclysmic: [["Muzan: Full Demon Form","Nine hearts, seven brains, and no death that sticks."],["Flame Hashira: Ninth Form (Rengoku)","A single strike that burns a whole street."]],
   cosmic: [["Sun Breathing: Thirteenth Form (Yoriichi)","A sword form the moon cannot survive."],["Blue Spider Lily (Muzan)","The flower that made demons, and you are its final bloom."]],
-  how: [["Demon King's Blood (Muzan)","One drop and an army of demons stands up."],["Transparent World (Tanjiro)","You see every organ, every weakness, every breath."]],
+  how: [["Demon King's Blood (Muzan)","One drop and an army of demons stands up."],["See-Through World (Tanjiro)","You see every organ, every weakness, every breath."]],
   holy: [["Sunlight Immunity (Nezuko)","You walk in the sun and the sun does not argue."],["Sun God's Dance (Tanjiro)","Fire that only burns what deserves it."]],
   divine: [["Upper Moon Zero","A demon rank that never existed, because it never needed to."],["Awakened Slayer Mark (Tanjiro)","The mark burns and your body stops having limits."]],
   eternal: [["Muzan's Regeneration","Any wound closes before it finishes opening."],["Immortal Flesh (Muzan)","You have no organs left to hit."]],
@@ -667,7 +667,7 @@ export const NARUTO_POWERS: PowerList = {
     ["Sensory Boost (everyone)", "Feel the presence of enemies before they arrive."],
   ],
   uncommon: [["Shadow Clone: Two (Naruto)","Two clones. They both complain."],["Fireball Jutsu (Sasuke)","A ball of fire that burns a field."]],
-  epic: [["Rasengan (Naruto)","A spinning sphere that drills through stone."],["Chidori (Sasuke)","Lightning in your hand and a straight line to the target."]],
+  epic: [["Big Ball Rasengan (Naruto)","A spinning sphere that drills through stone."],["Chidori: Lightning Blade (Sasuke)","Lightning in your hand and a straight line to the target."]],
   rare: [
     ["Chakra Arms (Rock Lee)", "Chakra-infused limbs hit like pistons."],
     ["Shadow Possession (Sasuke)", "Your shadow grabs and holds enemies for you."],
@@ -737,7 +737,7 @@ export const NARUTO_POWERS: PowerList = {
     ["The Author of the Scroll", "You write the technique, and reality obeys."],
   ],
 
-  unworldly: [["Six Paths Sage Mode (Naruto)","Truth-seeking orbs float around you, and nothing survives them."],["Rinnegan: Six Paths (Sasuke)","Six bodies, one will, no mercy."]],
+  unworldly: [["Sage of Six Paths Mode (Naruto)","Truth-seeking orbs float around you, and nothing survives them."],["Rinnegan: Six Paths (Sasuke)","Six bodies, one will, no mercy."]],
   cataclysmic: [["Infinite Tsukuyomi (Madara)","Every human on earth sleeps in a dream you wrote."],["Ten-Tails Bomb (Obito)","A sphere that deletes the valley it lands in."]],
   cosmic: [["Ten-Tails Jinchūriki (Obito)","You are a god wearing a body that can't hold you."],["All-Killing Ash Bones (Kaguya)","A bone that erases whatever it touches from existence."]],
   how: [["Amenotejikara (Sasuke)","You swap places with anything, including space."],["Kamui Dimension (Obito)","A dimension only you can enter, and only you can leave."]],
@@ -750,7 +750,7 @@ export const NARUTO_POWERS: PowerList = {
 };
 
 export const DRAGONBALL_POWERS: PowerList = {
-  broken: [["Ki Blast (everyone)","A small ball of ki. It stings."],["Saiyan Tail (everyone)","You can grab things with your tail."]],
+  broken: [["Tiny Ki Ball (everyone)","A small ball of ki. It stings."],["Saiyan Tail (everyone)","You can grab things with your tail."]],
   common: [
     ["Ki Sense (everyone)", "Sense the ki of living beings around you."],
     ["Ki Blast (everyone)", "Fire a blast of pure energy from your hands."],
@@ -768,8 +768,8 @@ export const DRAGONBALL_POWERS: PowerList = {
     ["Z-Counter (Goku)", "Reflect an energy attack straight back."],
     ["Ki Lance (Yamcha)", "A piercing beam of ki."],
   ],
-  uncommon: [["Kamehameha (Goku)","A blue wave that punches a hole in a hill."],["Solar Flare (Krillin)","Everyone nearby is blind for ten seconds."]],
-  epic: [["Super Saiyan (Goku)","Your hair turns gold and your power doubles."],["Final Flash (Vegeta)","A beam that erases a mountain ridge."]],
+  uncommon: [["Kamehameha: Charged (Goku)","A blue wave that punches a hole in a hill."],["Solar Flare (Krillin)","Everyone nearby is blind for ten seconds."]],
+  epic: [["Super Saiyan: Awakened (Goku)","Your hair turns gold and your power doubles."],["Final Flash: Charged (Vegeta)","A beam that erases a mountain ridge."]],
   rare: [
     ["Afterimage (Goku)", "Move so fast that a copy of you stays behind."],
     ["Giant Ape (Goku)", "Transform into a giant ape with the power of the moon."],
@@ -972,7 +972,7 @@ export const HUNTER_POWERS: PowerList = {
     ["Body Reinforcement (everyone)", "Harden muscles with aura before impact."],
   ],
   uncommon: [["Ren (everyone)","Your aura spikes and pushes people back."],["Bungee Gum (Hisoka)","Sticky gum that snaps back like a rubber band."]],
-  epic: [["Jajanken: Rock (Gon)","A punch that breaks a wall and the wall behind it."],["Godspeed (Killua)","You move faster than anyone can follow."]],
+  epic: [["Jajanken: Full Charge (Gon)","A punch that breaks a wall and the wall behind it."],["Godspeed: Whirlwind (Killua)","You move faster than anyone can follow."]],
   rare: [
     ["Jajanken: Rock (Gon)", "An overhead claw strike that shatters stone."],
     ["Jajanken: Blade (Gon)", "A slicing claw that cuts clean through anything."],
@@ -1075,7 +1075,7 @@ export const BLEACH_POWERS: PowerList = {
     ["Battle instinct (Renji)", "Know how to fight, from the streets."],
   ],
   uncommon: [["Zanpakutō: Shikai (everyone)","Your sword wakes up and gains one trick."],["Flash Step (Yoruichi)","Move so fast you vanish for a step."]],
-  epic: [["Getsuga Tenshō (Ichigo)","A crescent of spirit energy that splits the ground."],["Bankai: Tensa Zangetsu (Ichigo)","Your speed and power multiply at once."]],
+  epic: [["Getsuga Tenshō: Full Moon (Ichigo)","A crescent of spirit energy that splits the ground."],["Bankai: Tensa Zangetsu (Ichigo)","Your speed and power multiply at once."]],
   rare: [
     ["Getsuga Tenshō (Ichigo)", "A crescent slash that fires itself at the enemy."],
     ["Hollow Mask (Ichigo)", "A bone mask that makes a hollow's power yours."],
@@ -1151,7 +1151,7 @@ export const BLEACH_POWERS: PowerList = {
   cataclysmic: [["Zanka no Tsurugi: South (Yamamoto)","Every soul you killed rises as an army of ash."],["Kannonbiraki (Unohana)","A bankai of blood that heals and kills at once."]],
   cosmic: [["Soul King: Absolute (Yhwach)","You rewrite the future you don't like."],["The Almighty (Yhwach)","All possible futures are yours to pick."]],
   how: [["Kyōka Suigetsu: Perfect (Aizen)","Everything you see is what I let you see."],["Hōgyoku: Evolution (Aizen)","You become whatever you need to be next."]],
-  holy: [["Bankai: Hyōrinmaru (Tōshirō)","A hundred flowers bloom, and everything freezes."],["Bankai: Katen Kyōkotsu (Shunsui)","A bankai that gambles with reality itself."]],
+  holy: [["Bankai: Hyōrinmaru (Tōshirō)","A hundred flowers bloom, and everything freezes."],["Bankai: Katen Kyōkotsu: Karamatsu Shinjū (Shunsui)","A bankai that gambles with reality itself."]],
   divine: [["Bankai: Senjumaru","A bankai of the healing god, both merciful and terrible."],["Ichimonji: Name Cut (Ichibē)","You cut the name off a thing and it loses its power."]],
   eternal: [["Immortal Soul (Aizen)","Hōgyoku made you something that can't be killed."],["Zanka no Tsurugi (Yamamoto)","The sun itself, held in a sword."]],
   infinity: [["Shirafune (Rukia)","Absolute zero, and the air stops moving."],["Senkaimon: Everywhere","Every world is one step away."]],

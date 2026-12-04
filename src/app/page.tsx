@@ -31,9 +31,15 @@ export default function Menu() {
               </button>
             </span>
           ) : (
-            <Link href="/auth" className="hover:text-foreground">
-              Sign in
-            </Link>
+            <span className="flex items-center gap-2">
+              <Link href="/auth" className="hover:text-foreground">
+                Sign in
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/auth?mode=signup" className="hover:text-foreground">
+                Sign up
+              </Link>
+            </span>
           ))}
       </div>
       <h1 className="text-3xl font-bold tracking-tight text-foreground">Superpower</h1>

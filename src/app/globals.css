@@ -2518,3 +2518,119 @@ html.has-announcement body {
   from { opacity: 0.95; }
   to { opacity: 0; }
 }
+
+/* ============================================================================
+   RARITY NAMES — solid glyphs, never a gradient block.
+   The top tiers used `background: linear-gradient(...)` + `background-clip: text`
+   + `color: transparent`. When the clip is not honoured the gradient paints the
+   whole text box, so the rarity "name" shows up as a solid coloured BLOCK.
+   These rules drop the clip entirely and fill the letters with a real colour
+   plus a layered glow, so a name always renders as readable text.
+   ========================================================================== */
+.text-mythic-rainbow,
+.text-rarity-transcendent, .text-transcendent-name,
+.text-rarity-beyond, .text-beyond-name,
+.text-rarity-godlike, .text-godlike-name,
+.text-rarity-cosmic, .text-cosmic-name,
+.text-rarity-how, .text-how-name,
+.text-rarity-divine, .text-rarity-eternal, .text-rarity-infinity,
+.text-rarity-oblivion, .text-rarity-singularity {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: none !important;
+}
+
+.text-mythic-rainbow {
+  color: var(--rarity-mythic) !important;
+  text-shadow: 0 0 12px currentColor;
+  text-shadow: 0 0 10px color-mix(in oklch, var(--rarity-mythic) 60%, transparent),
+    0 0 34px color-mix(in oklch, var(--rarity-mythic) 38%, transparent);
+}
+
+.text-rarity-transcendent, .text-transcendent-name {
+  color: var(--prism-violet) !important;
+  text-shadow: 0 0 14px currentColor;
+  text-shadow: 0 0 12px color-mix(in oklch, var(--prism-violet) 70%, transparent),
+    0 0 40px color-mix(in oklch, var(--prism-cyan) 40%, transparent);
+}
+
+.text-rarity-beyond, .text-beyond-name {
+  color: var(--prism-magenta) !important;
+  text-shadow: 0 0 16px currentColor;
+  text-shadow: 0 0 12px color-mix(in oklch, var(--prism-magenta) 72%, transparent),
+    0 0 44px color-mix(in oklch, var(--prism-violet) 45%, transparent);
+}
+
+.text-rarity-godlike, .text-godlike-name {
+  color: oklch(0.95 0.17 95) !important;
+  text-shadow: 0 0 18px currentColor;
+  text-shadow: 0 0 2px oklch(1 0 0 / 90%),
+    0 0 16px oklch(0.93 0.19 95 / 80%),
+    0 0 52px oklch(0.93 0.19 95 / 45%);
+}
+
+.text-rarity-cosmic, .text-cosmic-name {
+  color: var(--rarity-cosmic) !important;
+  text-shadow: 0 0 16px currentColor;
+  text-shadow: 0 0 12px color-mix(in oklch, var(--rarity-cosmic) 72%, transparent),
+    0 0 44px color-mix(in oklch, var(--rarity-cosmic) 45%, transparent);
+}
+
+.text-rarity-how, .text-how-name {
+  color: var(--rarity-how) !important;
+  text-shadow: 0 0 18px currentColor;
+  text-shadow: 0 0 2px oklch(1 0 0 / 85%),
+    0 0 16px color-mix(in oklch, var(--rarity-how) 75%, transparent),
+    0 0 50px color-mix(in oklch, var(--rarity-how) 45%, transparent);
+}
+
+.text-rarity-divine {
+  color: var(--rarity-divine) !important;
+  text-shadow: 0 0 18px currentColor;
+  text-shadow: 0 0 2px oklch(1 0 0 / 85%),
+    0 0 16px color-mix(in oklch, var(--rarity-divine) 78%, transparent),
+    0 0 52px color-mix(in oklch, var(--rarity-divine) 45%, transparent);
+}
+
+.text-rarity-eternal {
+  color: var(--rarity-eternal) !important;
+  text-shadow: 0 0 18px currentColor;
+  text-shadow: 0 0 2px oklch(1 0 0 / 80%),
+    0 0 16px color-mix(in oklch, var(--rarity-eternal) 78%, transparent),
+    0 0 52px color-mix(in oklch, var(--rarity-eternal) 45%, transparent);
+}
+
+.text-rarity-infinity {
+  color: var(--rarity-infinity) !important;
+  text-shadow: 0 0 18px currentColor;
+  text-shadow: 0 0 2px oklch(1 0 0 / 80%),
+    0 0 16px color-mix(in oklch, var(--rarity-infinity) 80%, transparent),
+    0 0 56px color-mix(in oklch, var(--rarity-infinity) 48%, transparent);
+}
+
+.text-rarity-oblivion {
+  color: var(--rarity-oblivion) !important;
+  text-shadow: 0 0 18px currentColor;
+  text-shadow: 0 0 2px oklch(1 0.06 40 / 85%),
+    0 0 18px color-mix(in oklch, var(--rarity-oblivion) 80%, transparent),
+    0 0 58px color-mix(in oklch, var(--rarity-oblivion) 50%, transparent);
+}
+
+.text-rarity-singularity {
+  color: var(--rarity-singularity) !important;
+  text-shadow: 0 0 20px currentColor;
+  text-shadow: 0 0 1px oklch(1 0 0 / 95%),
+    0 0 3px oklch(1 0 0 / 70%),
+    0 0 18px color-mix(in oklch, var(--rarity-singularity) 85%, transparent),
+    0 0 60px color-mix(in oklch, var(--rarity-singularity) 50%, transparent);
+}
+
+/* The rarity colour rules above cancel the tier animations, so the cutscene
+   title needs its slam animation restored at higher specificity. */
+.cine-title-wrap .cine-title-main {
+  animation: cine-title-slam 1.05s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  -webkit-text-fill-color: currentColor !important;
+}

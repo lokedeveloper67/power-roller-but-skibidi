@@ -14,14 +14,21 @@ export type Rarity =
   | "cataclysmic"
   | "cosmic"
   | "how"
-  | "holy";
+  | "holy"
+  | "divine"
+  | "eternal"
+  | "infinity"
+  | "oblivion"
+  | "singularity";
 
 export const RARITY_WEIGHTS: Record<Rarity, number> = {
   // Broken and Uncommon sit below Rare; the old "Epic" content now lives in
   // `epic`, and `legendary` is its own tier between Epic and Mythic.
-  // Top tiers keep exact base odds: 1 in 20k, 50k, 100k, 1 million, 5 million.
+  // Top tiers keep exact base odds: 1 in 20k, 50k, 100k, 1 million, 2.5 million,
+  // then the supreme ladder: 5M, 10M, 100M, 500M, 1 billion.
+  // The five supreme weights are taken out of Common so the table still sums to 100.
   broken: 10,
-  common: 34.39188,
+  common: 34.3918288,
   uncommon: 20,
   rare: 18,
   epic: 10,
@@ -35,7 +42,12 @@ export const RARITY_WEIGHTS: Record<Rarity, number> = {
   cataclysmic: 0.002,
   cosmic: 0.001,
   how: 0.0001,
-  holy: 0.00002,
+  holy: 0.00004,
+  divine: 0.00002,
+  eternal: 0.00001,
+  infinity: 0.000001,
+  oblivion: 0.0000002,
+  singularity: 0.0000001,
 };
 
 export const RARITY_LABEL: Record<Rarity, string> = {
@@ -55,6 +67,11 @@ export const RARITY_LABEL: Record<Rarity, string> = {
   cosmic: "Cosmic",
   how: "How",
   holy: "Holy",
+  divine: "Divine",
+  eternal: "Eternal",
+  infinity: "Infinity",
+  oblivion: "Oblivion",
+  singularity: "Singularity",
 };
 
 export interface Superpower {
@@ -299,6 +316,46 @@ const POOLS: Record<Rarity, Pool> = {
       ["Grace", "Nothing cursed, unlucky or evil can exist inside your light."],
     ],
   },
+  divine: {
+    adjectives: ["Divine", "Ascendant", "Celestial"],
+    powers: [
+      ["Throne of Five Million", "One roll in five million. The sky opens and a seat is waiting."],
+      ["Seraph Engine", "Wings of folded light unfold and rewrite the drop table as they go."],
+      ["Judgement Day", "Every power you have ever rolled kneels at the same time."],
+    ],
+  },
+  eternal: {
+    adjectives: ["Eternal", "Timeless", "Ageless"],
+    powers: [
+      ["Eternity Loop", "You exist in every second at once, so the roll never actually ends."],
+      ["Clockbreaker", "Time hands you the dice and then stops moving entirely."],
+      ["Forever Aura", "An aura that will still be burning after the last star dies."],
+    ],
+  },
+  infinity: {
+    adjectives: ["Infinite", "Endless", "Boundless"],
+    powers: [
+      ["Infinity Spiral", "The roll repeats forever inside your aura and every copy lands here."],
+      ["Stairwell", "You climb a staircase of realities, each one rarer than the last."],
+      ["One in a Hundred Million", "A power so rare the odds had to invent a new number for it."],
+    ],
+  },
+  oblivion: {
+    adjectives: ["Oblivion", "Extinguished", "Unmade"],
+    powers: [
+      ["Event Horizon", "Light, luck and rarity all fall in and never come back out."],
+      ["The Unmaking", "Anything you point at stops having ever existed at all."],
+      ["One in Five Hundred Million", "The universe rolled five hundred million times to make you."],
+    ],
+  },
+  singularity: {
+    adjectives: ["Singular", "Absolute", "Final"],
+    powers: [
+      ["Singularity", "One in a billion. The drop table breaks before your name finishes loading."],
+      ["Reality Break", "The screen tears open and the roll keeps going inside the gap."],
+      ["The Last Rarity", "There is nothing above this. The ladder ends at your feet."],
+    ],
+  },
 };
 
 /**
@@ -327,6 +384,11 @@ export const RARITY_LUCK_EXPONENT: Record<Rarity, number> = {
   cosmic: 3.25,
   how: 3.5,
   holy: 3.75,
+  divine: 4,
+  eternal: 4.2,
+  infinity: 4.4,
+  oblivion: 4.6,
+  singularity: 4.8,
 };
 
 /**

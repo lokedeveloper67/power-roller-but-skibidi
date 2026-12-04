@@ -615,6 +615,11 @@ const EMPTY_STASH: RarityCounts = {
   cosmic: 0,
   how: 0,
   holy: 0,
+  divine: 0,
+  eternal: 0,
+  infinity: 0,
+  oblivion: 0,
+  singularity: 0,
 };
 
 /** Seed initial crafting stash from powers already unlocked in the Book. */

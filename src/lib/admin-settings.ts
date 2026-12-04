@@ -159,6 +159,12 @@ export const FORCE_LIST: { id: string; label: string }[] = [
   { id: "cataclysmic", label: "Cataclysmic" },
   { id: "cosmic", label: "Cosmic" },
   { id: "how", label: "How" },
+  { id: "holy", label: "Holy" },
+  { id: "divine", label: "Divine (1 in 5M)" },
+  { id: "eternal", label: "Eternal (1 in 10M)" },
+  { id: "infinity", label: "Infinity (1 in 100M)" },
+  { id: "oblivion", label: "Oblivion (1 in 500M)" },
+  { id: "singularity", label: "Singularity (1 in 1B)" },
 ];
 
 export function isRarityId(value: string): value is Rarity {

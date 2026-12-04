@@ -18,6 +18,11 @@ export const RARITY_CLASS: Record<Rarity, string> = {
   cosmic: "text-rarity-cosmic",
   how: "text-rarity-how",
   holy: "text-rarity-holy",
+  divine: "text-rarity-divine",
+  eternal: "text-rarity-eternal",
+  infinity: "text-rarity-infinity",
+  oblivion: "text-rarity-oblivion",
+  singularity: "text-rarity-singularity",
 };
 
 /** Display order, weakest first, rarest last. */
@@ -38,4 +43,9 @@ export const RARITY_ORDER: Rarity[] = [
   "cosmic",
   "how",
   "holy",
+  "divine",
+  "eternal",
+  "infinity",
+  "oblivion",
+  "singularity",
 ];

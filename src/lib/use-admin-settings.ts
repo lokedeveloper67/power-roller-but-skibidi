@@ -25,6 +25,9 @@ let poller: number | null = null;
 let inflight = false;
 
 function emit() {
+  // Always re-read from storage. The module cache starts empty on a fresh page load,
+  // so trusting it here would broadcast global-only settings and drop the overrides.
+  personalSettings = getPersonalSettings();
   const merged = mergeSettings(globalSettings, personalSettings);
   listeners.forEach((fn) => fn(merged));
 }
@@ -86,9 +89,13 @@ export function useAdminSettings() {
       setSettings(mergeSettings(globalSettings, next));
     };
     const onRemote = () => {
+      // Polls land every few seconds; re-read the personal overrides each time so a
+      // global refresh cannot silently wipe what this browser configured.
+      const nextPersonal = getPersonalSettings();
+      personalSettings = nextPersonal;
+      setPersonalState(nextPersonal);
       setGlobal(globalSettings);
-      const merged = mergeSettings(globalSettings, personalSettings);
-      setSettings(merged);
+      setSettings(mergeSettings(globalSettings, nextPersonal));
     };
     listeners.add(onRemote);
     window.addEventListener(ADMIN_SETTINGS_CHANGED, onChange);

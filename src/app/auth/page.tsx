@@ -36,7 +36,9 @@ export default function AuthPage() {
     setBusy(true);
     try {
       if (!isSupabaseConfigured()) {
-        return setError("Accounts aren't set up on this deployment yet.");
+        return setError(
+          "Accounts aren't connected yet — this deployment is missing its Supabase URL and publishable key.",
+        );
       }
       const supabase = getSupabase();
       if (mode === "signin") {
@@ -60,9 +62,31 @@ export default function AuthPage() {
           password,
           options: { emailRedirectTo: window.location.origin, data: { username: name } },
         });
-        if (err) return setError(err.message);
-        if (data.session) router.push("/");
-        else setNotice("Almost there! Check your email and click the link to confirm your account.");
+        if (err) {
+          const msg = err.message.toLowerCase();
+          if (msg.includes("already") || msg.includes("registered"))
+            return setError("That email already has an account — sign in instead.");
+          return setError(err.message);
+        }
+        if (data.session && data.user) {
+          // The sign-up trigger normally creates this row; this keeps sign-up working
+          // on a project where the trigger hasn't been installed yet.
+          const { error: profileErr } = await supabase
+            .from("profiles")
+            .upsert({ id: data.user.id, username: name }, { onConflict: "id", ignoreDuplicates: true });
+          if (profileErr) {
+            console.error("profile upsert failed", profileErr);
+            const dup = profileErr.code === "23505" || /duplicate|unique/i.test(profileErr.message);
+            return setError(
+              dup
+                ? "That username is taken. Try another one."
+                : "Account created, but your player profile couldn't be saved. Try signing in.",
+            );
+          }
+          router.push("/");
+        } else {
+          setNotice("Almost there! Check your email and click the link to confirm your account.");
+        }
       } else {
         const { error: err } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
           redirectTo: `${window.location.origin}/reset-password`,
@@ -114,6 +138,7 @@ export default function AuthPage() {
               autoComplete="nickname"
               required
             />
+            <small className="text-xs text-muted-foreground">3–20 characters · letters, numbers, spaces, - or _</small>
           </label>
         )}
         <label className="auth-field">

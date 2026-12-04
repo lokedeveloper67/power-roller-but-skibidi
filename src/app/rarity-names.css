@@ -1,0 +1,113 @@
+/* ============================================================================
+   RARITY NAMES — always real letters, never a gradient block.
+
+   The top tiers used `background: linear-gradient(...)` + `background-clip:text`
+   + `color: transparent`. When the clip is not honoured the gradient paints the
+   entire text box, so the rarity "name" rendered as a solid coloured BLOCK.
+
+   A second problem hid behind it: the --rarity-* values are near-white because
+   they were designed for a black canvas. On the white UI the glyphs were
+   effectively invisible, so the block was the only thing left to see.
+
+   Fix: drop the clip entirely, fill the glyphs with a real colour, and pick the
+   colour per theme — deep tones on white, glowing tones on black. Glows use
+   plain `currentColor` because lightningcss cannot parse color-mix() here.
+   ========================================================================== */
+
+.text-mythic-rainbow,
+.text-rarity-transcendent, .text-transcendent-name,
+.text-rarity-beyond, .text-beyond-name,
+.text-rarity-godlike, .text-godlike-name,
+.text-rarity-cosmic, .text-cosmic-name,
+.text-rarity-how, .text-how-name,
+.text-rarity-divine, .text-rarity-eternal, .text-rarity-infinity,
+.text-rarity-oblivion, .text-rarity-singularity {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: none !important;
+}
+
+/* Light theme: deep, saturated, readable on white. */
+.text-mythic-rainbow { color: oklch(0.55 0.22 320) !important; }
+.text-rarity-transcendent, .text-transcendent-name { color: oklch(0.48 0.24 300) !important; }
+.text-rarity-beyond, .text-beyond-name { color: oklch(0.50 0.26 330) !important; }
+.text-rarity-godlike, .text-godlike-name { color: oklch(0.54 0.14 78) !important; }
+.text-rarity-cosmic, .text-cosmic-name { color: oklch(0.48 0.24 285) !important; }
+.text-rarity-how, .text-how-name { color: oklch(0.50 0.20 345) !important; }
+.text-rarity-divine { color: oklch(0.53 0.13 80) !important; }
+.text-rarity-eternal { color: oklch(0.48 0.14 232) !important; }
+.text-rarity-infinity { color: oklch(0.48 0.20 305) !important; }
+.text-rarity-oblivion { color: oklch(0.50 0.24 20) !important; }
+.text-rarity-singularity { color: oklch(0.42 0.13 205) !important; }
+
+.text-mythic-rainbow,
+.text-rarity-transcendent, .text-transcendent-name,
+.text-rarity-beyond, .text-beyond-name,
+.text-rarity-godlike, .text-godlike-name,
+.text-rarity-cosmic, .text-cosmic-name,
+.text-rarity-how, .text-how-name,
+.text-rarity-divine, .text-rarity-eternal, .text-rarity-infinity,
+.text-rarity-oblivion, .text-rarity-singularity {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Dark theme: the original bright, glowing tones. */
+.dark .text-mythic-rainbow { color: oklch(0.80 0.20 320) !important; }
+.dark .text-rarity-transcendent, .dark .text-transcendent-name { color: oklch(0.84 0.20 300) !important; }
+.dark .text-rarity-beyond, .dark .text-beyond-name { color: oklch(0.82 0.24 330) !important; }
+.dark .text-rarity-godlike, .dark .text-godlike-name { color: oklch(0.95 0.17 95) !important; }
+.dark .text-rarity-cosmic, .dark .text-cosmic-name { color: oklch(0.84 0.20 285) !important; }
+.dark .text-rarity-how, .dark .text-how-name { color: oklch(0.96 0.06 340) !important; }
+.dark .text-rarity-divine { color: oklch(0.95 0.14 92) !important; }
+.dark .text-rarity-eternal { color: oklch(0.90 0.13 225) !important; }
+.dark .text-rarity-infinity { color: oklch(0.88 0.17 305) !important; }
+.dark .text-rarity-oblivion { color: oklch(0.72 0.24 18) !important; }
+.dark .text-rarity-singularity { color: oklch(0.99 0.06 190) !important; }
+
+.dark .text-mythic-rainbow,
+.dark .text-rarity-transcendent, .dark .text-transcendent-name,
+.dark .text-rarity-beyond, .dark .text-beyond-name,
+.dark .text-rarity-godlike, .dark .text-godlike-name,
+.dark .text-rarity-cosmic, .dark .text-cosmic-name,
+.dark .text-rarity-how, .dark .text-how-name,
+.dark .text-rarity-divine, .dark .text-rarity-eternal, .dark .text-rarity-infinity,
+.dark .text-rarity-oblivion, .dark .text-rarity-singularity {
+  text-shadow:
+    0 0 2px oklch(1 0 0 / 85%),
+    0 0 18px currentColor,
+    0 0 55px currentColor;
+}
+
+/* Cutscenes sit on a black canvas in every theme, so their names stay bright. */
+.cine-root, .ntc-root { --cine-name: var(--cine-core, oklch(0.97 0.04 200)); }
+
+.cine-root .text-mythic-rainbow,
+.cine-root .text-rarity-transcendent, .cine-root .text-transcendent-name,
+.cine-root .text-rarity-beyond, .cine-root .text-beyond-name,
+.cine-root .text-rarity-godlike, .cine-root .text-godlike-name,
+.cine-root .text-rarity-cosmic, .cine-root .text-cosmic-name,
+.cine-root .text-rarity-how, .cine-root .text-how-name,
+.cine-root .text-rarity-divine, .cine-root .text-rarity-eternal,
+.cine-root .text-rarity-infinity, .cine-root .text-rarity-oblivion,
+.cine-root .text-rarity-singularity,
+.ntc-root .text-mythic-rainbow,
+.ntc-root .text-rarity-divine, .ntc-root .text-rarity-eternal,
+.ntc-root .text-rarity-infinity, .ntc-root .text-rarity-oblivion,
+.ntc-root .text-rarity-singularity {
+  color: var(--cine-name) !important;
+  text-shadow:
+    0 0 2px oklch(1 0 0 / 90%),
+    0 0 20px var(--cine-name),
+    0 0 60px var(--cine-name) !important;
+}
+
+/* The rarity colour rules cancel the tier animations, so the cutscene title
+   needs its slam animation restored at higher specificity. */
+.cine-root .cine-title-wrap .cine-title-main {
+  animation: cine-title-slam 1.05s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  color: var(--cine-name) !important;
+  -webkit-text-fill-color: currentColor !important;
+}

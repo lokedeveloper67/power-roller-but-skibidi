@@ -610,8 +610,21 @@ export const CATACLYSMIC_TIMELINE: NewTierTimeline = {
   end: 31.5,
 };
 
+/**
+ * The supreme ladder (1 in 5M up to 1 in 1B). Each step up the ladder gets a
+ * longer, slower build so the rarest tier feels like it takes forever.
+ */
+export const SUPREME_TIMELINES: Partial<Record<Rarity, NewTierTimeline>> = {
+  divine: { omen: 0, gather: 2.6, breach: 6, reveal: 9.4, continue: 13.5, end: 18 },
+  eternal: { omen: 0, gather: 2.8, breach: 6.6, reveal: 10.4, continue: 14.5, end: 19 },
+  infinity: { omen: 0, gather: 3, breach: 7.2, reveal: 11.4, continue: 15.5, end: 20 },
+  oblivion: { omen: 0, gather: 3.2, breach: 7.8, reveal: 12.4, continue: 17, end: 21.5 },
+  singularity: { omen: 0, gather: 3.4, breach: 8.4, reveal: 13.6, continue: 18.5, end: 23 },
+};
+
 const TIMELINES: Partial<Record<Rarity, NewTierTimeline>> = {
   cataclysmic: CATACLYSMIC_TIMELINE,
+  ...SUPREME_TIMELINES,
 };
 
 /** Pacing for a rarity, falling back to the shared default. */

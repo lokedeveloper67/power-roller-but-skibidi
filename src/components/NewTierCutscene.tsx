@@ -4,6 +4,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Superpower } from "@/lib/superpower";
 import { timelineFor, playNewTier } from "@/lib/sound";
 import { createCataclysmScene } from "./cataclysm-scene";
+import {
+  CAMERA_REST,
+  clamp01,
+  easeInOutSine,
+  easeOutCubic,
+  filmGrain,
+  handheld,
+  lerp,
+  mergeCamera,
+  shake as shakeCam,
+} from "./cinema";
 
 type Tier = "unworldly" | "cataclysmic" | "cosmic" | "how" | "holy";
 type Stage = "omen" | "gather" | "breach" | "reveal";
@@ -664,13 +675,37 @@ export function NewTierCutscene({
       }
 
       ctx.globalCompositeOperation = "source-over";
+      filmGrain(
+        ctx,
+        w,
+        h,
+        reduced ? 0 : 0.05 + breachP * 0.06 + (t >= T.reveal ? 0.03 : 0),
+        Math.floor(t * 22),
+      );
+
+      // Camera: slow drift, push-in through the gather, whip on the breach, then a
+      // slow pull-back so the reveal breathes. Scaling the wrapper (not the canvas)
+      // keeps the edge covered at every zoom level.
       const el = shakeRef.current;
       if (el) {
-        const amp = reduced ? shake * 0.12 : shake;
-        el.style.transform =
-          amp > 0.2
-            ? `translate(${(Math.random() - 0.5) * amp}px, ${(Math.random() - 0.5) * amp}px)`
-            : "";
+        const amp = reduced ? 0 : shake * 0.35;
+        const drift = reduced ? CAMERA_REST : handheld(t, 0.5 + breachP * 2.2, 2);
+        const jolt = shakeCam(t, amp, 26);
+        const zoom =
+          t < T.gather
+            ? lerp(1, 1.05, easeOutCubic(gatherP))
+            : t < T.breach
+              ? lerp(1.05, 1.17, easeInOutSine(breachP))
+              : t < T.reveal
+                ? lerp(1.17, 1.06, easeInOutSine(revealP))
+                : lerp(1.06, 1.14, easeOutCubic(clamp01(afterP)));
+        const cam = mergeCamera(drift, jolt, {
+          x: 0,
+          y: 0,
+          zoom,
+          roll: reduced ? 0 : Math.sin(t * 0.7) * 0.5 * breachP,
+        });
+        el.style.transform = `translate3d(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px, 0) scale(${cam.zoom.toFixed(4)}) rotate(${cam.roll.toFixed(3)}deg)`;
       }
       raf = requestAnimationFrame(frame);
     };
@@ -695,6 +730,10 @@ export function NewTierCutscene({
         <div className="ntc-vignette" aria-hidden />
         {stage === "reveal" && <div className="ntc-flash" aria-hidden />}
       </div>
+
+      <div className="ntc-letterbox ntc-letterbox-top" aria-hidden />
+      <div className="ntc-letterbox ntc-letterbox-bottom" aria-hidden />
+      {stage === "reveal" && <div className="ntc-impact" aria-hidden />}
 
       <div className="ntc-copy">
         <p className="ntc-eyebrow">{meta.eyebrow}</p>

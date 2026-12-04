@@ -74,14 +74,21 @@ function onVisible() {
  */
 export function useAdminSettings() {
   const [settings, setSettings] = useState<AdminSettings>(() =>
-    mergeSettings(globalSettings, getPersonalSettings()),
+    // SSR has no localStorage, so start from the global defaults and apply this
+    // browser's overrides in the effect below. Reading them here makes the first
+    // client render disagree with the server HTML (React hydration error #418).
+    globalSettings,
   );
   const [global, setGlobal] = useState<AdminSettings>(globalSettings);
-  const [personal, setPersonalState] = useState<Partial<AdminSettings>>(() =>
-    getPersonalSettings(),
-  );
+  const [personal, setPersonalState] = useState<Partial<AdminSettings>>({});
 
   useEffect(() => {
+    // Post-hydration: now it is safe to read localStorage and show personal overrides.
+    const stored = getPersonalSettings();
+    personalSettings = stored;
+    setPersonalState(stored);
+    setSettings(mergeSettings(globalSettings, stored));
+
     const onChange = () => {
       const next = getPersonalSettings();
       personalSettings = next;

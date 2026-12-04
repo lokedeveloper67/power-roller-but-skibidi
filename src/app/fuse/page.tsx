@@ -138,7 +138,7 @@ export default function FusePage() {
       addFusionRecord(mode, rolled.power, inputs);
       setLog(getFusionLog());
       setResult(rolled);
-      if (rolled.rarity === "cosmic" || rolled.rarity === "how") setCutscene(rolled);
+      if (rolled.rarity === "cosmic" || rolled.rarity === "how" || rolled.rarity === "holy") setCutscene(rolled);
       else setPhase("reveal");
     }, 1500);
   };

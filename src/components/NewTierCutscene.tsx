@@ -66,7 +66,7 @@ export function NewTierCutscene({
   startAt?: number;
 }) {
   const tier: Tier =
-    power.rarity === "cataclysmic" || power.rarity === "cosmic" || power.rarity === "how"
+    power.rarity === "cataclysmic" || power.rarity === "cosmic" || power.rarity === "how" || power.rarity === "holy"
       ? power.rarity
       : "unworldly";
   const meta = META[tier];

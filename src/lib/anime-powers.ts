@@ -134,10 +134,16 @@ export const JJK_POWERS: PowerList = {
     ["King of All Curses, Unchallenged (Sukuna)", "You are the end of every technique, in every era."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Six Eyes Unleashed (Gojo)","Your eyes read cursed energy as numbers, and every number is yours to edit."],["Ten Shadows: Chimera (Megumi)","Every shikigami you ever lost returns at once, fused into one shadow."]],
+  cataclysmic: [["Malevolent Shrine: Open Barrier (Sukuna)","A domain with no barrier, no escape, and no floor when it closes."],["Maximum Meteor (Jogo)","You drop a burning mountain on the city and the city agrees."]],
+  cosmic: [["The Soul's Arithmetic (Kenjaku)","Every soul in Japan becomes a variable you can solve for."],["Star Rage: Collapse (Yuki)","Your mass grows until space bends around your fist."]],
+  how: [["Cursed Energy Singularity (Gojo)","You are the point where cursed energy stops being energy."],["The Impossible Domain","A domain that never closes, because it never opened."]],
+  holy: [["Angel's Descent (Hana Kurusu)","The light you carry unmakes curses at the root, not the wound."],["Radiant Reverse Technique (Shoko)","Your hands give life back to anything that still has a shape."]],
+  divine: [["The Honored One, Awakened (Gojo)","Heaven and earth split, and you stand on both halves."],["Heian Era: True King (Sukuna)","Four arms, two mouths, and a thousand years of hunger."]],
+  eternal: [["Twenty Fingers (Sukuna)","Twenty cursed objects, one will, and no death that can hold it."],["Jackpot: No End (Hakari)","The jackpot never ends, and neither do you."]],
+  infinity: [["Limitless: Absolute Infinity (Gojo)","Every attack halves forever and never arrives."],["Six Eyes: Total Sight","You see every cursed technique in the country at once."]],
+  oblivion: [["The Merger, Completed (Tengen)","One being made of every human in Japan, and you are its mind."]],
+  singularity: [["Cursed Womb: The Last Curse","The final curse, born from everything humanity refused to say."]],
 };
 
 export const MHA_POWERS: PowerList = {
@@ -289,10 +295,16 @@ export const MHA_POWERS: PowerList = {
     ["The Next One For All", "The quirk passes to you whole, and you carry every holder after you."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Full Cowling 100% (Deku)","Nine generations of power fire through your legs at once."],["Prominence Burn (Endeavor)","A flame so hot the air itself becomes the attack."]],
+  cataclysmic: [["Decay Unleashed (Shigaraki)","Everything you touch, and everything that touched it, comes apart."],["Weather Control: Typhoon (Nine)","You hold a storm in your palm and let it go."]],
+  cosmic: [["All For One: Stolen Stars","You take quirks the way gravity takes light."],["Rewind: Total (Eri)","You send anything back to before it existed."]],
+  how: [["Quirk Singularity (Deku)","Your quirk stops being a quirk and becomes a law of physics."],["The First Quirk","The glowing baby's gift, finally understood."]],
+  holy: [["Ninth Torch (Deku)","Nine bearers burn in your fists at once."],["Symbol of Peace Ascended (All Might)","Your smile alone ends a war."]],
+  divine: [["United States of Smash (All Might)","One punch, and the sky changes its mind."],["Perfect Vault (All For One)","Every quirk ever stolen waits inside you, still screaming."]],
+  eternal: [["Endless Repair (Overhaul)","You unmake and remake your body faster than damage."],["High-End Regeneration","You heal from anything that doesn't erase you outright."]],
+  infinity: [["Rewind: Infinite Loop (Eri)","Time around you has no forward direction."],["Unlimited Gates (Kurogiri)","Every point in space is a door you own."]],
+  oblivion: [["Total Collapse (Shigaraki)","A city, then a country, then a coastline — all of it dust."]],
+  singularity: [["The Tenth Bearer (Deku)","One For All passes through you and becomes something new."]],
 };
 
 export const ONE_PIECE_POWERS: PowerList = {
@@ -411,10 +423,16 @@ export const ONE_PIECE_POWERS: PowerList = {
     ["The Voice of the Ancient Kingdom", "You speak for every ancient will, and they answer."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Gear Fifth (Luffy)","The world around you turns to rubber, and so does reality."],["Awakening: Mochi (Katakuri)","Everything nearby becomes mochi and answers to you."]],
+  cataclysmic: [["Gura Gura no Mi (Whitebeard)","You crack the sea and the sky follows the crack."],["Great Eruption (Akainu)","A volcano erupts out of your fist."]],
+  cosmic: [["Hito Hito no Mi, Model: Nika (Luffy)","The sun god's drumbeat makes freedom itself a weapon."],["Yami Yami no Mi (Blackbeard)","Light, hope and devil fruit powers are all swallowed by your hand."]],
+  how: [["The One Piece (Roger)","You found the thing everyone died looking for."],["Voice of All Things","The sea, the stones and the beasts all answer when you speak."]],
+  holy: [["Conqueror's Haki: King's Will (Shanks)","Your presence knocks out an army before you raise a hand."],["Ope Ope: Immortality (Law)","The ultimate surgery, paid for with someone else's life."]],
+  divine: [["Divine Coat (Luffy)","Your will becomes armour and the sky splits above you."],["Pika Pika: True Light (Kizaru)","You move at the speed of light and arrive before you left."]],
+  eternal: [["Gravity Well (Fujitora)","You pull meteors out of orbit and let the world fall upward."],["Phoenix Rebirth (Marco)","Any wound heals in blue flame, forever."]],
+  infinity: [["Endless Reach (Enel)","You are lightning and every horizon is one step."],["Infinite Pieces (Buggy)","You split into pieces the world cannot count."]],
+  oblivion: [["Buster Call: Total Erasure","An island that never existed, erased from every map and memory."]],
+  singularity: [["Joy Boy's Promise","The will of the sea itself answers when you call."]],
 };
 
 export const AOT_POWERS: PowerList = {
@@ -505,10 +523,16 @@ export const AOT_POWERS: PowerList = {
     ["The Final Titan", "You are the last Titan, and the world is your story to end."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["The Rumbling (Eren)","Every wall falls and the earth moves under a million feet."],["Founding Titan: Full Form (Eren)","A body made of every titan that ever lived."]],
+  cataclysmic: [["Colossal Steam (Armin)","The heat alone flattens a district."],["Armored Charge (Reiner)","You are a wall that runs."]],
+  cosmic: [["Paths: All Time at Once (Eren)","Past, present and future are one road and you walk all of it."],["Rumbling: The Last Step","The world is flattened and the silence is the point."]],
+  how: [["Attack Titan: Future Memory (Eren)","You remember the end before it happens and choose it anyway."],["The Devil of All Earth","The origin of titans, awake and wearing your face."]],
+  holy: [["Ymir's Choice","The first titan's grief becomes your weapon."],["Founding Titan: Coordinate (Eren)","Every Subject of Ymir hears your order."]],
+  divine: [["Hallucigenia (The Worm)","The thing that made titans never dies, and now it lives in you."],["Nine Titans United (Eren)","All nine powers in a single spine."]],
+  eternal: [["Endless Shifting (Eren)","You die, and the next body is already standing."],["Crystal Hardening (Annie)","Nothing gets through, and you never tire."]],
+  infinity: [["Paths: Endless Branches","Every choice you didn't make is still reachable."],["Coordinate: All Eldians","Every Subject of Ymir is a limb you can move."]],
+  oblivion: [["Titan Silence","There is no one left to remember the walls."]],
+  singularity: [["Ymir's Freedom","Two thousand years of obedience end in your hands."]],
 };
 
 export const DEMON_SLAYER_POWERS: PowerList = {
@@ -596,10 +620,16 @@ export const DEMON_SLAYER_POWERS: PowerList = {
     ["The Final Sunset", "You put an end to every demon, and then you ended the sun's need to rise."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Hinokami Kagura: Sun (Tanjiro)","The dance of the fire god, performed perfectly once."],["Moon Breathing: Sixteenth Form (Kokushibo)","A crescent moon that cuts in every direction."]],
+  cataclysmic: [["Muzan: Full Demon Form","Nine hearts, seven brains, and no death that sticks."],["Flame Hashira: Ninth Form (Rengoku)","A single strike that burns a whole street."]],
+  cosmic: [["Sun Breathing: Thirteenth Form (Yoriichi)","A sword form the moon cannot survive."],["Blue Spider Lily (Muzan)","The flower that made demons, and you are its final bloom."]],
+  how: [["Demon King's Blood (Muzan)","One drop and an army of demons stands up."],["Transparent World (Tanjiro)","You see every organ, every weakness, every breath."]],
+  holy: [["Sunlight Immunity (Nezuko)","You walk in the sun and the sun does not argue."],["Sun God's Dance (Tanjiro)","Fire that only burns what deserves it."]],
+  divine: [["Upper Moon Zero","A demon rank that never existed, because it never needed to."],["Awakened Slayer Mark (Tanjiro)","The mark burns and your body stops having limits."]],
+  eternal: [["Muzan's Regeneration","Any wound closes before it finishes opening."],["Immortal Flesh (Muzan)","You have no organs left to hit."]],
+  infinity: [["Endless Castle (Muzan)","A castle of flesh where every door is a mouth."],["Boundless Growth (Nezuko)","Every second you get stronger and smaller."]],
+  oblivion: [["Demon King's Domain","Everything inside is yours and everything inside is food."]],
+  singularity: [["The First Breath","You breathe, and the air becomes a blade."]],
 };
 
 export const NARUTO_POWERS: PowerList = {
@@ -689,10 +719,16 @@ export const NARUTO_POWERS: PowerList = {
     ["The Author of the Scroll", "You write the technique, and reality obeys."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Six Paths Sage Mode (Naruto)","Truth-seeking orbs float around you, and nothing survives them."],["Rinnegan: Six Paths (Sasuke)","Six bodies, one will, no mercy."]],
+  cataclysmic: [["Infinite Tsukuyomi (Madara)","Every human on earth sleeps in a dream you wrote."],["Ten-Tails Bomb (Obito)","A sphere that deletes the valley it lands in."]],
+  cosmic: [["Ten-Tails Jinchūriki (Obito)","You are a god wearing a body that can't hold you."],["All-Killing Ash Bones (Kaguya)","A bone that erases whatever it touches from existence."]],
+  how: [["Amenotejikara (Sasuke)","You swap places with anything, including space."],["Kamui Dimension (Obito)","A dimension only you can enter, and only you can leave."]],
+  holy: [["Sage of Six Paths' Gift (Naruto)","The sage's chakra answers you like a father."],["Edo Immortal Body (Orochimaru)","You cannot die; you can only be inconvenienced."]],
+  divine: [["Truth-Seeking Orb: Absolute (Naruto)","The orbs erase whatever they touch, including jutsu."],["Gate of Death (Might Guy)","One kick that bends space, at the cost of everything."]],
+  eternal: [["Izanagi (Danzo)","You rewrite your own death once, then again."],["Endless Edo Tensei (Kabuto)","You have an army that never stops coming."]],
+  infinity: [["Kamui: Endless Space (Obito)","Every distance collapses to nothing."],["Flying Raijin: Marked World (Minato)","Every mark you left is a door."]],
+  oblivion: [["Izanami: Endless Loop (Itachi)","You trap a soul in a moment until it accepts itself."]],
+  singularity: [["The First Shinobi's Will (Hagoromo)","The origin of chakra, wearing your name."]],
 };
 
 export const DRAGONBALL_POWERS: PowerList = {
@@ -785,10 +821,16 @@ export const DRAGONBALL_POWERS: PowerList = {
     ["The Ultimate Super Saiyan", "Every transformation, every form, every power, united in one."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Ultra Instinct: Mastered (Goku)","Your body fights without your mind, perfectly."],["Ultra Ego (Vegeta)","Getting hurt makes you stronger, and you enjoy it."]],
+  cataclysmic: [["Kaioken x20 Blue (Goku)","Your power doubles twenty times and the air gives up."],["Spirit Bomb: All Life (Goku)","Every living thing lends you a hand."]],
+  cosmic: [["Divine Ki: Hakai (Beerus)","You point, and the thing stops existing."],["Angel's Power (Whis)","Time is a suggestion and you can undo it."]],
+  how: [["Immortal Zamasu","You cannot be killed; you can only be erased."],["Perfect Fusion (Gogeta)","Two powers become one that neither recognizes."]],
+  holy: [["Super Saiyan God: Full (Goku)","Divine ki burns through you like a furnace of stars."],["Super Saiyan Rose (Goku Black)","A god's rage wearing a familiar face."]],
+  divine: [["Hakai: Total Erasure (Beerus)","A universe ends quietly in your palm."],["Grand Priest's Authority","You move the rules of the tournament itself."]],
+  eternal: [["Infinite Wish (Shenron)","Any wish, any time, no cost you can see."],["Endless Zenkai (Saiyan)","Every near-death makes you permanently stronger."]],
+  infinity: [["Super Saiyan Infinity","A form beyond blue, beyond instinct, beyond the anime."],["Instant Transmission: Everywhere (Goku)","Every ki signature in the universe is a doorway."]],
+  oblivion: [["Hakai: Universe Erased (Zeno)","A timeline disappears because you were bored."]],
+  singularity: [["The Grand Zeno's Throne","You are the rule that ends all rules."]],
 };
 
 export const CHAINSAW_MAN_POWERS: PowerList = {
@@ -874,10 +916,16 @@ export const CHAINSAW_MAN_POWERS: PowerList = {
     ["Author of the Hunt", "You decide which devils exist and which are devoured."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Chainsaw Devil: True Form (Pochita)","A devil made of chainsaws and the fear of being eaten."],["Gun Devil","A million bullets in a single second."]],
+  cataclysmic: [["Hell's Heroes (Pochita)","Every devil you eat is erased from history."],["Bomb Devil (Reze)","You are the explosion, not the cause."]],
+  cosmic: [["Control Devil: Absolute (Makima)","Anything you see as lesser is yours."],["Darkness Devil","A primordial fear, older than language."]],
+  how: [["Angel Devil: Lifespan (Angel)","You spend other people's years like coins."],["Eternity Devil","An endless hotel where nothing ever ends."]],
+  holy: [["Hero of Hell (Pochita)","Devils cheer when they hear your engine."],["Blood Fiend (Power)","Blood becomes a weapon and a shield."]],
+  divine: [["Infinity Devil","Every distance stretches forever, including the one to you."],["Makima's Chains","Every being you've beaten is a hand you can borrow."]],
+  eternal: [["Erasure by Consumption (Pochita)","The thing you eat never existed."],["Endless Return (Denji)","You die, and the engine starts again."]],
+  infinity: [["Halloween (Cosmo)","Anyone who hears you knows everything, forever."],["Endless Hallway","You decide how far away the exit is."]],
+  oblivion: [["Erasure: The Name Itself","Not just the devil — the word for it is gone."]],
+  singularity: [["The Chainsaw That Killed the World","The fear of every fear, wearing a chainsaw."]],
 };
 
 export const HUNTER_POWERS: PowerList = {
@@ -968,10 +1016,16 @@ export const HUNTER_POWERS: PowerList = {
     ["King of the Nen", "Every hunter alive kneels, and you never notice."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Post-Mortem Absolute (Netero)","Your will outlives your body and keeps fighting."],["Poor Man's Rose (Netero)","A bomb that poisons a city and everything after it."]],
+  cataclysmic: [["Dark Continent Calamity (Beyond)","A creature from the dark continent that eats nations."],["Zero Hand (Netero)","All of your life in one blast."]],
+  cosmic: [["Specialist: Absolute Control (Chrollo)","Any ability you've seen is yours to use."],["Alluka: Wish","A wish granted with no limit, and a price with no limit."]],
+  how: [["Vow of Light (Gon)","A contract that trades everything for one perfect strike."],["Meruem's Aura","A presence so heavy it kills before contact."]],
+  holy: [["Immortal Vow (Netero)","Your vow keeps you alive long past your body."],["Bungee Gum: Absolute (Hisoka)","Everything you touch becomes yours twice."]],
+  divine: [["Infinite Potential (Meruem)","Every fight teaches you something, forever."],["King's En (Meruem)","You feel every soul in the palace at once."]],
+  eternal: [["Endless Aura (Isaac)","Your aura does not deplete, ever."],["Bound Post-Mortem Nen","Death is a condition, not an ending."]],
+  infinity: [["Unlimited Output (Gon)","You spend your whole life in one second and survive."],["Dark Continent: Endless Map","The map keeps going and so do you."]],
+  oblivion: [["Meruem's Feast","Everything you consume becomes part of your power."]],
+  singularity: [["The Dark Continent Itself","The map ends where you begin."]],
 };
 
 export const BLEACH_POWERS: PowerList = {
@@ -1063,10 +1117,16 @@ export const BLEACH_POWERS: PowerList = {
     ["The First Soul", "You were the first soul, and every soul since is your echo."],
   ],
 
-  unworldly: [["Unworldly Awakening", "An extremely rare power beyond the established tiers."]],
-  cataclysmic: [["Cataclysmic Ascension", "A power whose scale is almost impossible to comprehend."]],
-  cosmic: [["Cosmic Absolute", "A cosmic force that bends the rules of the universe."]],
-  how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
+  unworldly: [["Bankai: Final (Ichigo)","One strike, and the sky splits."],["Mugetsu (Ichigo)","You lose your powers to end everything."]],
+  cataclysmic: [["Zanka no Tsurugi: South (Yamamoto)","Every soul you killed rises as an army of ash."],["Kannonbiraki (Unohana)","A bankai of blood that heals and kills at once."]],
+  cosmic: [["Soul King: Absolute (Yhwach)","You rewrite the future you don't like."],["The Almighty (Yhwach)","All possible futures are yours to pick."]],
+  how: [["Kyōka Suigetsu: Perfect (Aizen)","Everything you see is what I let you see."],["Hōgyoku: Evolution (Aizen)","You become whatever you need to be next."]],
+  holy: [["Bankai: Hyōrinmaru (Tōshirō)","A hundred flowers bloom, and everything freezes."],["Bankai: Katen Kyōkotsu (Shunsui)","A bankai that gambles with reality itself."]],
+  divine: [["Bankai: Senjumaru","A bankai of the healing god, both merciful and terrible."],["Ichimonji: Name Cut (Ichibē)","You cut the name off a thing and it loses its power."]],
+  eternal: [["Immortal Soul (Aizen)","Hōgyoku made you something that can't be killed."],["Zanka no Tsurugi (Yamamoto)","The sun itself, held in a sword."]],
+  infinity: [["Shirafune (Rukia)","Absolute zero, and the air stops moving."],["Senkaimon: Everywhere","Every world is one step away."]],
+  oblivion: [["Soul King's Collapse (Yhwach)","Three worlds fall when you close your eyes."]],
+  singularity: [["The Soul King (Reio)","You are the linchpin of existence."]],
 };
 
 /** Nearest non-empty tier for a rarity, walking down then up the ladder. */

@@ -14,6 +14,7 @@ import { TranscendentCutscene } from "@/components/TranscendentCutscene";
 import { BeyondCutscene } from "@/components/BeyondCutscene";
 import { GodlikeCutscene } from "@/components/GodlikeCutscene";
 import { NewTierCutscene } from "@/components/NewTierCutscene";
+import { SupremeCutscene, isSupreme } from "@/components/SupremeCutscene";
 import { recordRoll, useAuth } from "@/lib/auth";
 import { EVENT_LUCK, isRarityId } from "@/lib/admin-settings";
 import { useAdminSettings } from "@/lib/use-admin-settings";
@@ -106,7 +107,7 @@ export function PowerRoller({
       // Every landed roll becomes an item the Fuse Machine can burn.
       addInventoryPower(final, mode);
       if (user) void recordRoll().then((count) => count !== null && setRollCount(count));
-      if (final.rarity === "transcendent" || final.rarity === "beyond" || final.rarity === "godlike" || final.rarity === "unworldly" || final.rarity === "cataclysmic" || final.rarity === "cosmic" || final.rarity === "how" || final.rarity === "holy") {
+      if (final.rarity === "transcendent" || final.rarity === "beyond" || final.rarity === "godlike" || final.rarity === "unworldly" || final.rarity === "cataclysmic" || final.rarity === "cosmic" || final.rarity === "how" || final.rarity === "holy" || isSupreme(final.rarity)) {
         // The cutscene takes over; the box reveals the power when it closes.
         setCutscene(final);
         timers.current = [];
@@ -323,8 +324,16 @@ export function PowerRoller({
         />
       )}
 
-      {cutscene && (cutscene.rarity === "unworldly" || cutscene.rarity === "cataclysmic" || cutscene.rarity === "cosmic" || cutscene.rarity === "how") && (
+      {cutscene && (cutscene.rarity === "unworldly" || cutscene.rarity === "cataclysmic" || cutscene.rarity === "cosmic" || cutscene.rarity === "how" || cutscene.rarity === "holy") && (
         <NewTierCutscene
+          power={cutscene}
+          odds={oddsFor(cutscene.rarity)}
+          onDone={endCutscene}
+        />
+      )}
+
+      {cutscene && isSupreme(cutscene.rarity) && (
+        <SupremeCutscene
           power={cutscene}
           odds={oddsFor(cutscene.rarity)}
           onDone={endCutscene}

@@ -2207,3 +2207,113 @@ html.has-announcement body {
     transition-duration: 1ms !important;
   }
 }
+
+/* ---------- Supreme tiers: Divine / Eternal / Infinity / Oblivion / Singularity ---------- */
+:root {
+  --rarity-divine: oklch(0.93 0.14 92);
+  --rarity-eternal: oklch(0.86 0.13 225);
+  --rarity-infinity: oklch(0.84 0.17 305);
+  --rarity-oblivion: oklch(0.62 0.26 18);
+  --rarity-singularity: oklch(0.98 0.06 190);
+}
+
+.dark {
+  --rarity-divine: oklch(0.96 0.13 92);
+  --rarity-eternal: oklch(0.9 0.12 225);
+  --rarity-infinity: oklch(0.88 0.16 305);
+  --rarity-oblivion: oklch(0.7 0.24 18);
+  --rarity-singularity: oklch(1 0.05 190);
+}
+
+.text-rarity-divine {
+  background: linear-gradient(90deg, var(--rarity-divine), oklch(1 0.06 95), var(--prism-gold), var(--rarity-divine));
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-shift 2.6s linear infinite;
+  filter: drop-shadow(0 0 18px color-mix(in oklch, var(--rarity-divine) 70%, transparent));
+}
+
+.text-rarity-eternal {
+  background: linear-gradient(90deg, var(--rarity-eternal), oklch(1 0.02 220), var(--prism-cyan), var(--rarity-eternal));
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-shift 2.4s linear infinite;
+  filter: drop-shadow(0 0 18px color-mix(in oklch, var(--rarity-eternal) 70%, transparent));
+}
+
+.text-rarity-infinity {
+  background: linear-gradient(90deg, var(--rarity-infinity), oklch(1 0.03 300), var(--rarity-infinity));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-shift 2s linear infinite;
+  filter: drop-shadow(0 0 20px color-mix(in oklch, var(--rarity-infinity) 75%, transparent));
+}
+
+.text-rarity-oblivion {
+  background: linear-gradient(90deg, var(--rarity-oblivion), oklch(0.98 0.06 40), var(--rarity-oblivion));
+  background-size: 320% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-shift 1.7s linear infinite;
+  filter: drop-shadow(0 0 22px color-mix(in oklch, var(--rarity-oblivion) 80%, transparent));
+}
+
+.text-rarity-singularity {
+  background: linear-gradient(90deg, oklch(1 0 0), var(--rarity-singularity), oklch(1 0.12 330), oklch(1 0.1 200), oklch(1 0 0));
+  background-size: 340% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-shift 1.3s linear infinite;
+  filter: drop-shadow(0 0 24px color-mix(in oklch, var(--rarity-singularity) 85%, transparent));
+}
+
+.aura-divine {
+  --glow: var(--rarity-divine);
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-divine) 34%, var(--background)), var(--background) 74%);
+  box-shadow: 0 0 32px color-mix(in oklch, var(--rarity-divine) 28%, transparent);
+}
+
+.aura-eternal {
+  --glow: var(--rarity-eternal);
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-eternal) 34%, var(--background)), var(--background) 74%);
+  box-shadow: 0 0 32px color-mix(in oklch, var(--rarity-eternal) 28%, transparent);
+}
+
+.aura-infinity {
+  --glow: var(--rarity-infinity);
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-infinity) 36%, var(--background)), var(--background) 72%);
+  box-shadow: 0 0 36px color-mix(in oklch, var(--rarity-infinity) 30%, transparent);
+}
+
+.aura-oblivion {
+  --glow: var(--rarity-oblivion);
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-oblivion) 38%, var(--background)), var(--background) 70%);
+  box-shadow: 0 0 38px color-mix(in oklch, var(--rarity-oblivion) 32%, transparent);
+}
+
+.aura-singularity {
+  --glow: var(--rarity-singularity);
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-singularity) 42%, var(--background)), var(--background) 68%);
+  box-shadow: 0 0 42px color-mix(in oklch, var(--rarity-singularity) 36%, transparent);
+}
+
+.supreme-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+  animation: supreme-flash 800ms ease-out forwards;
+}
+
+@keyframes supreme-flash {
+  from { opacity: 0.95; }
+  to { opacity: 0; }
+}

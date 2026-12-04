@@ -31,9 +31,9 @@ export default function Book() {
 
   const { list } = MODE_LISTS[mode];
   // The final How tier is fully hidden until its power is actually collected.
-  const visibleRarities = RARITIES.filter((r) => r !== "how" || list.how.some(([name]) => unlocked.has(name)));
-  const total = visibleRarities.reduce((n, r) => n + list[r].length, 0);
-  const found = visibleRarities.reduce((n, r) => n + list[r].filter(([name]) => unlocked.has(name)).length, 0);
+  const visibleRarities = RARITIES.filter((r) => r !== "how" || (list.how ?? []).some(([name]) => unlocked.has(name)));
+  const total = visibleRarities.reduce((n, r) => n + (list[r] ?? []).length, 0);
+  const found = visibleRarities.reduce((n, r) => n + (list[r] ?? []).filter(([name]) => unlocked.has(name)).length, 0);
 
   return (
     <main className="mx-auto min-h-screen max-w-3xl bg-background px-6 py-6">
@@ -65,7 +65,7 @@ export default function Book() {
               {RARITY_LABEL[r]}
             </h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {list[r].map(([name, description]) =>
+              {(list[r] ?? []).map(([name, description]) =>
                 unlocked.has(name) ? (
                   <li key={name} className="book-card">
                     <p className={`font-semibold ${RARITY_CLASS[r]}`}>{name}</p>

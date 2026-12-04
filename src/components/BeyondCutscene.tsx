@@ -96,7 +96,7 @@ export function BeyondCutscene({
       elapsed += delay;
       const progress = elapsed / climbMs;
       const rarity = CLIMB[Math.min(CLIMB.length - 1, Math.floor(progress * CLIMB.length))] ?? "common";
-      const pool = list[rarity];
+      const pool = list[rarity] ?? list.common ?? [];
       const entry = pool[Math.floor(Math.random() * pool.length)];
       at(T.tear * 1000 + elapsed, () => {
         setCycle({ name: entry?.[0] ?? "???", rarity });

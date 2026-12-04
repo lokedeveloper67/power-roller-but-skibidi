@@ -5,7 +5,7 @@ import type { Superpower } from "@/lib/superpower";
 import { timelineFor, playNewTier } from "@/lib/sound";
 import { createCataclysmScene } from "./cataclysm-scene";
 
-type Tier = "unworldly" | "cataclysmic" | "cosmic" | "how";
+type Tier = "unworldly" | "cataclysmic" | "cosmic" | "how" | "holy";
 type Stage = "omen" | "gather" | "breach" | "reveal";
 
 const META: Record<Tier, { title: string; eyebrow: string; subtitle: string }> = {
@@ -28,6 +28,11 @@ const META: Record<Tier, { title: string; eyebrow: string; subtitle: string }> =
     title: "HOW",
     eyebrow: "UNRECORDED EVENT",
     subtitle: "That should not have been possible",
+  },
+  holy: {
+    title: "HOLY",
+    eyebrow: "DIVINE ARRIVAL",
+    subtitle: "The sky opens and something answers you",
   },
 };
 

@@ -158,6 +158,17 @@ const POOLS: Record<Rarity, Pool> = {
       ["Stone Fist", "Your fists turn to stone and crack through walls."],
     ],
   },
+  uncommon: {
+    adjectives: ["Sturdy", "Sharp", "Trained", "Reliable", "Street", "Iron"],
+    powers: [
+      ["Iron Guard", "Your skin hardens just enough to shrug off a real punch."],
+      ["Quickstep", "You move one step faster than anyone expects, every time."],
+      ["Keen Edge", "Anything you hold finds the weak point in anything else."],
+      ["Second Wind", "You never run out of stamina until the fight is already won."],
+      ["Hardened Fists", "Years of training live in your knuckles."],
+      ["Sharp Instinct", "You feel danger half a second before it lands."],
+    ],
+  },
   epic: {
     adjectives: ["Golden", "Radiant", "Eternal", "Sovereign", "Solar", "Titan", "Celestial", "Divine", "Ancient"],
     powers: [

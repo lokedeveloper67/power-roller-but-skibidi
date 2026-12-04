@@ -81,7 +81,7 @@ export function TranscendentCutscene({
       elapsed += delay;
       const progress = elapsed / warpMs;
       const rarity = CLIMB[Math.min(CLIMB.length - 1, Math.floor(progress * CLIMB.length))] ?? "common";
-      const pool = list[rarity];
+      const pool = list[rarity] ?? list.common ?? [];
       const entry = pool[Math.floor(Math.random() * pool.length)];
       const idx = progress;
       at(T.warp * 1000 + elapsed, () => {

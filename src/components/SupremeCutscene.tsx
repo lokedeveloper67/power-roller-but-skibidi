@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { RARITY_CLASS } from "@/lib/rarity-style";
 import { RARITY_LABEL, type Rarity, type Superpower } from "@/lib/superpower";
 import { playNewTier, timelineFor } from "@/lib/sound";
@@ -102,6 +102,7 @@ type Spark = { x: number; y: number; vx: number; vy: number; life: number; max: 
 
 type Scene = {
   ctx: CanvasRenderingContext2D;
+  cfg: Cfg;
   w: number;
   h: number;
   /** Real elapsed seconds — drives camera and flashes. */
@@ -164,7 +165,6 @@ function paintDivine(scene: Scene) {
   const { ctx, w, h, s, k } = scene;
   const cfg = scene.cfg;
   const cx = w / 2;
-  const cy = h / 2;
   const rise = clamp01(k);
 
   background(scene, `hsl(234 62% ${2 + rise * 5}%)`, `hsl(28 62% ${3 + rise * 11}%)`);
@@ -240,7 +240,6 @@ function paintDivine(scene: Scene) {
     ctx.fillRect(x, y, size, size * 2.6);
   }
   ctx.globalCompositeOperation = "source-over";
-  void cy;
 }
 
 function paintEternal(scene: Scene) {
@@ -762,14 +761,16 @@ export function SupremeCutscene({
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, [tier, meta, T]);
+    // Primitive deps only: a fresh timeline object must never restart the loop
+    // and reset the clock mid-cutscene.
+  }, [tier, meta, T.omen, T.gather, T.breach, T.reveal, T.end]);
 
   const revealed = stage === "reveal";
   const stageLine =
     stage === "omen" ? meta.lines[0] : stage === "gather" ? meta.lines[1] : meta.lines[2];
 
   return (
-    <div className="cine-root" style={{ ["--cine-core" as string]: meta.core }}>
+    <div className="cine-root" style={{ "--cine-core": meta.core } as CSSProperties}>
       <canvas ref={canvasRef} className="cine-canvas" aria-hidden />
 
       <div className="cine-bar cine-bar-top" aria-hidden />

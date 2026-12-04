@@ -332,7 +332,7 @@ export default function FusePage() {
       {/* Fusing overlay */}
       {phase === "fusing" && (
         <div className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-background/95">
-          <div className="fusion-spinner h-16 w-16 rounded-full border-2 border-border border-t-power" />
+          <div className="h-16 w-16 animate-spin rounded-full border-2 border-border border-t-power" />
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-power">Fusing</p>
           <p className="text-xs text-muted-foreground">{chosen.map((item) => item.name).join(" + ")}</p>
         </div>

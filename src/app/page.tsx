@@ -55,6 +55,9 @@ export default function Menu() {
         <Link href="/gears" className="menu-button menu-button-board">
           ⚙️ Gears
         </Link>
+        <Link href="/fuse" className="menu-button menu-button-board">
+          🔮 Fuse Machine
+        </Link>
         <Link href="/admin" className="menu-button menu-button-board">
           ⚡ Admin Panel
         </Link>

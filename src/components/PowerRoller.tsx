@@ -6,6 +6,7 @@ import { RARITY_LABEL, RARITY_WEIGHTS, type Rarity, type Superpower } from "@/li
 import { RARITY_CLASS } from "@/lib/rarity-style";
 import { addToCollection, type Mode } from "@/lib/collection";
 import { addRolledPower, formatLuckBonus, getEquippedGear, type Gear } from "@/lib/gears";
+import { addInventoryPower } from "@/lib/inventory";
 import { spinSchedule } from "@/lib/spin";
 import { isMuted, playTick, playBeyondSettle, playGodlikeSettle, playTranscendentSettle, playWin, setMuted } from "@/lib/sound";
 import { TranscendentCutscene } from "@/components/TranscendentCutscene";
@@ -97,6 +98,8 @@ export function PowerRoller({
     later(() => {
       addToCollection(mode, final.key);
       addRolledPower(final.rarity);
+      // Every landed roll becomes an item the Fuse Machine can burn.
+      addInventoryPower(final, mode);
       if (user) void recordRoll().then((count) => count !== null && setRollCount(count));
       if (final.rarity === "transcendent" || final.rarity === "beyond" || final.rarity === "godlike" || final.rarity === "unworldly" || final.rarity === "cataclysmic" || final.rarity === "cosmic" || final.rarity === "how") {
         // The cutscene takes over; the box reveals the power when it closes.

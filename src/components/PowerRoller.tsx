@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { RARITY_LABEL, RARITY_WEIGHTS, type Rarity, type Superpower } from "@/lib/superpower";
+import { RARITY_LABEL, type Rarity, type Superpower } from "@/lib/superpower";
+import { formatDropRate, formatOddsLabel } from "@/lib/odds";
 import { RARITY_CLASS } from "@/lib/rarity-style";
 import { addToCollection, type Mode } from "@/lib/collection";
 import { addRolledPower, formatLuckBonus, getEquippedGear, type Gear } from "@/lib/gears";
@@ -74,15 +75,19 @@ export function PowerRoller({
 
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
 
+  // Same luck the roll uses, so the odds we print match the odds we rolled against.
+  const luck = (gear?.luckMultiplier ?? 1) * admin.luckMultiplier * (EVENT_LUCK[admin.event] ?? 1);
+  const forcedRarity = isRarityId(admin.forceRarity) ? admin.forceRarity : null;
+  const oddsFor = (rarity: Rarity) => formatOddsLabel(rarity, luck, forcedRarity === rarity);
+
   const spin = () => {
     if (phase === "spinning") return;
     setPhase("spinning");
     setConfetti([]);
     setParticles([]);
     setBlackout(false);
-    const luck = (gear?.luckMultiplier ?? 1) * admin.luckMultiplier * (EVENT_LUCK[admin.event] ?? 1);
     const speed = gear?.speedBonus ?? 0;
-    const force = isRarityId(admin.forceRarity) ? admin.forceRarity : undefined;
+    const force = forcedRarity ?? undefined;
     const final = generate(luck, force);
     // Admin roll speed divides the spin duration (8x = eight times faster).
     const adminSpeed = Math.max(0.25, admin.rollSpeed);
@@ -248,7 +253,11 @@ export function PowerRoller({
             <>
               <p className={`text-sm font-semibold uppercase tracking-[0.25em] ${RARITY_CLASS[shown.rarity]}`}>
                 {RARITY_LABEL[shown.rarity]}
-                {landed && <span className="ml-2 opacity-70">· {RARITY_WEIGHTS[landed.rarity]}% drop rate</span>}
+                {landed && (
+                  <span className="ml-2 opacity-70">
+                    · {formatDropRate(landed.rarity, luck)} drop rate
+                  </span>
+                )}
               </p>
               <h1
                 className={`mt-2 text-4xl font-bold tracking-tight sm:text-5xl ${nameClass} ${phase === "spinning" ? "slot-blur" : ""}`}
@@ -291,7 +300,7 @@ export function PowerRoller({
         <BeyondCutscene
           power={cutscene}
           mode={mode}
-          odds={`1 in ${Math.round(100 / RARITY_WEIGHTS[cutscene.rarity]).toLocaleString("en-US")}`}
+          odds={oddsFor(cutscene.rarity)}
           onDone={endCutscene}
         />
       )}
@@ -300,7 +309,7 @@ export function PowerRoller({
         <GodlikeCutscene
           power={cutscene}
           mode={mode}
-          odds={`1 in ${Math.round(100 / RARITY_WEIGHTS[cutscene.rarity]).toLocaleString("en-US")}`}
+          odds={oddsFor(cutscene.rarity)}
           onDone={endCutscene}
         />
       )}
@@ -309,7 +318,7 @@ export function PowerRoller({
         <TranscendentCutscene
           power={cutscene}
           mode={mode}
-          odds={`1 in ${Math.round(100 / RARITY_WEIGHTS[cutscene.rarity]).toLocaleString("en-US")}`}
+          odds={oddsFor(cutscene.rarity)}
           onDone={endCutscene}
         />
       )}
@@ -317,7 +326,7 @@ export function PowerRoller({
       {cutscene && (cutscene.rarity === "unworldly" || cutscene.rarity === "cataclysmic" || cutscene.rarity === "cosmic" || cutscene.rarity === "how") && (
         <NewTierCutscene
           power={cutscene}
-          odds={`1 in ${Math.round(100 / RARITY_WEIGHTS[cutscene.rarity]).toLocaleString("en-US")}`}
+          odds={oddsFor(cutscene.rarity)}
           onDone={endCutscene}
         />
       )}

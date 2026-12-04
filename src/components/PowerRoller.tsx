@@ -101,7 +101,7 @@ export function PowerRoller({
       // Every landed roll becomes an item the Fuse Machine can burn.
       addInventoryPower(final, mode);
       if (user) void recordRoll().then((count) => count !== null && setRollCount(count));
-      if (final.rarity === "transcendent" || final.rarity === "beyond" || final.rarity === "godlike" || final.rarity === "unworldly" || final.rarity === "cataclysmic" || final.rarity === "cosmic" || final.rarity === "how") {
+      if (final.rarity === "transcendent" || final.rarity === "beyond" || final.rarity === "godlike" || final.rarity === "unworldly" || final.rarity === "cataclysmic" || final.rarity === "cosmic" || final.rarity === "how" || final.rarity === "holy") {
         // The cutscene takes over; the box reveals the power when it closes.
         setCutscene(final);
         timers.current = [];

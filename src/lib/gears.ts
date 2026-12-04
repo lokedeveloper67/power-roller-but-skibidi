@@ -1,3 +1,4 @@
+import { RARITY_ORDER } from "./rarity-style";
 import type { Rarity } from "./superpower";
 import { MODE_LISTS, getCollection, type Mode } from "./collection";
 
@@ -135,8 +136,11 @@ export interface GearState {
 }
 
 const EMPTY_STASH: RarityCounts = {
+  broken: 0,
   common: 0,
+  uncommon: 0,
   rare: 0,
+  epic: 0,
   legendary: 0,
   mythic: 0,
   secret: 0,
@@ -147,19 +151,20 @@ const EMPTY_STASH: RarityCounts = {
   cataclysmic: 0,
   cosmic: 0,
   how: 0,
+  holy: 0,
 };
 
 /** Seed initial crafting stash from powers already unlocked in the Book. */
 function seedStashFromBook(): RarityCounts {
   const stash: RarityCounts = { ...EMPTY_STASH };
   const modes: Mode[] = ["random", "jjk", "mha", "onepiece", "aot", "demon-slayer", "naruto", "dragonball", "chainsaw-man", "hunter", "bleach"];
-  const rarities: Rarity[] = ["common", "rare", "legendary", "mythic", "secret", "transcendent", "beyond", "godlike", "unworldly", "cataclysmic", "cosmic", "how"];
+  const rarities: Rarity[] = RARITY_ORDER;
   for (const mode of modes) {
     const unlocked = getCollection(mode);
     if (unlocked.size === 0) continue;
     const list = MODE_LISTS[mode].list;
     for (const r of rarities) {
-      for (const [name] of list[r]) {
+      for (const [name] of list[r] ?? []) {
         if (unlocked.has(name)) stash[r] += 1;
       }
     }

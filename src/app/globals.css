@@ -71,6 +71,10 @@
   --color-rarity-cataclysmic: var(--rarity-cataclysmic);
   --color-rarity-cosmic: var(--rarity-cosmic);
   --color-rarity-how: var(--rarity-how);
+  --color-rarity-broken: var(--rarity-broken);
+  --color-rarity-uncommon: var(--rarity-uncommon);
+  --color-rarity-epic: var(--rarity-epic);
+  --color-rarity-holy: var(--rarity-holy);
   --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
   --color-power: var(--power);
   --color-sidebar: var(--sidebar);
@@ -109,8 +113,11 @@
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
+  --rarity-broken: oklch(0.5 0.02 35);
   --rarity-common: oklch(0.55 0.015 260);
+  --rarity-uncommon: oklch(0.62 0.16 150);
   --rarity-rare: oklch(0.6 0.19 255);
+  --rarity-epic: oklch(0.62 0.18 215);
   --rarity-legendary: oklch(0.56 0.24 300);
   --rarity-mythic: oklch(0.74 0.16 78);
   --rarity-secret: oklch(0.22 0.04 290);
@@ -120,6 +127,7 @@
   --rarity-cataclysmic: oklch(0.68 0.25 25);
   --rarity-cosmic: oklch(0.72 0.22 285);
   --rarity-how: oklch(0.96 0.04 330);
+  --rarity-holy: oklch(0.99 0.1 95);
   --secret-void: oklch(0.13 0.03 290);
   --secret-glow: oklch(0.6 0.25 22);
   --secret-ink: oklch(0.97 0.01 290);
@@ -176,6 +184,7 @@
   --rarity-cataclysmic: oklch(0.72 0.24 25);
   --rarity-cosmic: oklch(0.78 0.2 285);
   --rarity-how: oklch(0.98 0.04 330);
+  --rarity-holy: oklch(1 0.08 95);
   --sidebar: oklch(0.208 0.042 265.755);
   --sidebar-foreground: oklch(0.984 0.003 247.858);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -709,6 +718,10 @@ html.weather-vhs { --background: oklch(0.16 0.03 200); --foreground: oklch(0.93 
   .text-rarity-cataclysmic, .text-cataclysmic-name { color: var(--rarity-cataclysmic); text-shadow: 0 0 14px color-mix(in oklch, var(--rarity-cataclysmic) 55%, transparent); }
   .text-rarity-cosmic, .text-cosmic-name { background: linear-gradient(90deg, var(--rarity-cosmic), var(--prism-cyan), var(--rarity-cosmic)); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rainbow-shift 2.2s linear infinite; }
   .text-rarity-how, .text-how-name { background: linear-gradient(90deg, oklch(1 0 0), var(--rarity-how), var(--prism-gold), oklch(1 0 0)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rainbow-shift 1.4s linear infinite; filter: drop-shadow(0 0 16px color-mix(in oklch, var(--rarity-how) 65%, transparent)); }
+  .aura-broken { --glow: var(--rarity-broken); background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-broken) 20%, var(--background)), var(--background) 80%); }
+  .aura-uncommon { --glow: var(--rarity-uncommon); background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-uncommon) 24%, var(--background)), var(--background) 78%); }
+  .aura-epic { --glow: var(--rarity-epic); background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-epic) 26%, var(--background)), var(--background) 78%); }
+  .aura-holy { --glow: var(--rarity-holy); background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-holy) 38%, var(--background)), var(--background) 70%); }
   .aura-unworldly { --glow: var(--rarity-unworldly); background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-unworldly) 28%, var(--background)), var(--background) 75%); }
   .aura-cataclysmic { --glow: var(--rarity-cataclysmic); background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-cataclysmic) 30%, var(--background)), var(--background) 75%); }
   .aura-cosmic { --glow: var(--rarity-cosmic); background: radial-gradient(ellipse at center, color-mix(in oklch, var(--rarity-cosmic) 32%, var(--background)), var(--background) 75%); }

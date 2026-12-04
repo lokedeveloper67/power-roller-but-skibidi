@@ -1,10 +1,31 @@
-export type Rarity = "common" | "rare" | "legendary" | "mythic" | "secret" | "transcendent" | "beyond" | "godlike" | "unworldly" | "cataclysmic" | "cosmic" | "how";
+export type Rarity =
+  | "broken"
+  | "common"
+  | "uncommon"
+  | "rare"
+  | "epic"
+  | "legendary"
+  | "mythic"
+  | "secret"
+  | "transcendent"
+  | "beyond"
+  | "godlike"
+  | "unworldly"
+  | "cataclysmic"
+  | "cosmic"
+  | "how"
+  | "holy";
 
 export const RARITY_WEIGHTS: Record<Rarity, number> = {
-  // Added tiers use exact base odds: 1 in 20k, 50k, 100k and 1 million.
-  common: 59.3919,
-  rare: 28,
-  legendary: 10,
+  // Broken and Uncommon sit below Rare; the old "Epic" content now lives in
+  // `epic`, and `legendary` is its own tier between Epic and Mythic.
+  // Top tiers keep exact base odds: 1 in 20k, 50k, 100k, 1 million, 5 million.
+  broken: 10,
+  common: 34.39188,
+  uncommon: 20,
+  rare: 18,
+  epic: 10,
+  legendary: 5,
   mythic: 2,
   secret: 0.4,
   transcendent: 0.15,
@@ -14,12 +35,16 @@ export const RARITY_WEIGHTS: Record<Rarity, number> = {
   cataclysmic: 0.002,
   cosmic: 0.001,
   how: 0.0001,
+  holy: 0.00002,
 };
 
 export const RARITY_LABEL: Record<Rarity, string> = {
+  broken: "Broken",
   common: "Common",
+  uncommon: "Uncommon",
   rare: "Rare",
-  legendary: "Epic",
+  epic: "Epic",
+  legendary: "Legendary",
   mythic: "Mythic",
   secret: "Secret",
   transcendent: "Transcendent",
@@ -29,6 +54,7 @@ export const RARITY_LABEL: Record<Rarity, string> = {
   cataclysmic: "Cataclysmic",
   cosmic: "Cosmic",
   how: "How",
+  holy: "Holy",
 };
 
 export interface Superpower {
@@ -42,6 +68,21 @@ export interface Superpower {
 type Pool = { adjectives: string[]; powers: [name: string, effect: string][] };
 
 const POOLS: Record<Rarity, Pool> = {
+  broken: {
+    adjectives: ["Defective", "Cracked", "Melted", "Cursed", "Discount", "Rusty"],
+    powers: [
+      ["Soggy Toast", "Your toast is somehow always slightly soggy."],
+      ["Left Sock Only", "You can only ever find the left sock."],
+      ["Static Cling", "Your clothes stick to you with static, permanently."],
+      ["Buffering Mind", "Your thoughts arrive a few seconds late."],
+      ["Weak Signal", "Wi-Fi drops exactly when you need it most."],
+      ["Bad Timing Sneeze", "You sneeze at the worst possible moment, every time."],
+      ["Slow Blink", "You can only blink one eye at a time."],
+      ["Loose Grip", "Anything you hold slips out of your hand eventually."],
+      ["Room Temp Hands", "Your hands are always slightly clammy."],
+      ["Mild Itch", "You always get an itch in the exact spot you can't reach."],
+    ],
+  },
   common: {
     adjectives: ["Minor", "Slight", "Handy", "Casual", "Pocket", "Tiny", "Everyday", "Humble", "Quirky", "Lazy"],
     powers: [
@@ -117,7 +158,7 @@ const POOLS: Record<Rarity, Pool> = {
       ["Stone Fist", "Your fists turn to stone and crack through walls."],
     ],
   },
-  legendary: {
+  epic: {
     adjectives: ["Golden", "Radiant", "Eternal", "Sovereign", "Solar", "Titan", "Celestial", "Divine", "Ancient"],
     powers: [
       ["Flight", "You can fly faster than the speed of sound."],
@@ -142,6 +183,21 @@ const POOLS: Record<Rarity, Pool> = {
       ["Aurora Wings", "Glowing wings of light let you fly and shield others."],
       ["Time Rewind", "You can rewind the last 10 seconds."],
       ["Dream Walker", "You can enter and control anyone's dreams."],
+    ],
+  },
+  legendary: {
+    adjectives: ["Legendary", "Mythborn", "Radiant", "Eternal", "Sovereign", "Starforged"],
+    powers: [
+      ["Worldline Shift", "You step between timelines and pick the one you like best."],
+      ["Absolute Command", "Once a day, reality itself obeys a single order you speak."],
+      ["Phoenix Eternal", "You fall, and come back stronger every single time."],
+      ["Thunder Throne", "Storms gather and strike wherever you choose to sit."],
+      ["Titan's Grip", "You can lift mountains and throw them across a country."],
+      ["Fate Thread", "You can see the fate of anyone you meet, and cut it."],
+      ["Sun Core", "You carry a small sun inside your chest."],
+      ["Soul Garden", "You can grow new souls and gift them to the dead."],
+      ["Time Vault", "You store moments and replay them whenever you want."],
+      ["Infinity Blade", "A sword whose edge never actually ends."],
     ],
   },
   mythic: {
@@ -224,6 +280,14 @@ const POOLS: Record<Rarity, Pool> = {
     adjectives: ["How", "???", "Impossible"],
     powers: [["The Impossible Roll", "A one-in-a-million power. Nobody knows how you obtained it."]],
   },
+  holy: {
+    adjectives: ["Holy", "Sacred", "Seraphic", "Divine"],
+    powers: [
+      ["Godhead", "You are the source of every power that has ever been rolled."],
+      ["The White Throne", "A single judgment from you rewrites the entire drop table."],
+      ["Grace", "Nothing cursed, unlucky or evil can exist inside your light."],
+    ],
+  },
 };
 
 /**
@@ -236,18 +300,22 @@ const POOLS: Record<Rarity, Pool> = {
  * luck grows.
  */
 export const RARITY_LUCK_EXPONENT: Record<Rarity, number> = {
+  broken: 0,
   common: 0,
-  rare: 0.35,
-  legendary: 0.7,
-  mythic: 1.05,
-  secret: 1.4,
-  transcendent: 1.75,
-  beyond: 2.1,
+  uncommon: 0.2,
+  rare: 0.45,
+  epic: 0.7,
+  legendary: 0.9,
+  mythic: 1.1,
+  secret: 1.45,
+  transcendent: 1.8,
+  beyond: 2.15,
   godlike: 2.6,
-  unworldly: 2.8,
-  cataclysmic: 3.0,
-  cosmic: 3.2,
+  unworldly: 2.85,
+  cataclysmic: 3.05,
+  cosmic: 3.25,
   how: 3.5,
+  holy: 3.75,
 };
 
 /**

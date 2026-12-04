@@ -1,7 +1,12 @@
+import { RARITY_ORDER } from "./rarity-style";
 import { rollRarity, type Rarity, type Superpower } from "./superpower";
 
 type Entry = [name: string, description: string];
-export type PowerList = Record<Rarity, Entry[]>;
+/**
+ * Per-tier pools. Newer tiers may leave a tier out and borrow the nearest
+ * tier that does have entries, so adding a rarity never blanks an anime list.
+ */
+export type PowerList = Partial<Record<Rarity, Entry[]>>;
 
 export const JJK_POWERS: PowerList = {
   common: [
@@ -1064,10 +1069,26 @@ export const BLEACH_POWERS: PowerList = {
   how: [["The Impossible Roll", "A one-in-a-million tier. Nobody knows how you obtained it."]],
 };
 
+/** Nearest non-empty tier for a rarity, walking down then up the ladder. */
+export function entriesFor(list: PowerList, rarity: Rarity): Entry[] {
+  const direct = list[rarity];
+  if (direct && direct.length > 0) return direct;
+  const index = RARITY_ORDER.indexOf(rarity);
+  for (let step = 1; step < RARITY_ORDER.length; step += 1) {
+    const below = RARITY_ORDER[index - step];
+    const belowEntries = below ? list[below] : undefined;
+    if (belowEntries && belowEntries.length > 0) return belowEntries;
+    const above = RARITY_ORDER[index + step];
+    const aboveEntries = above ? list[above] : undefined;
+    if (aboveEntries && aboveEntries.length > 0) return aboveEntries;
+  }
+  return list.common ?? [["Unknown Power", "A power nobody can explain."]];
+}
+
 export function makeListGenerator(list: PowerList) {
   return (rand: () => number = Math.random, luckMultiplier = 1, forceRarity?: Rarity): Superpower => {
     const rarity = forceRarity ?? rollRarity(rand, luckMultiplier);
-    const pool = list[rarity];
+    const pool = entriesFor(list, rarity);
     const [name, description] = pool[Math.floor(rand() * pool.length)] ?? ["", ""];
     return { rarity, name, description, key: name };
   };
